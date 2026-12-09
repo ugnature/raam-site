@@ -6,6 +6,7 @@
   <title>Raam — Zero-Overhead Systems, AI & UI Programming Language</title>
   <meta name="description" content="Raam is a high-performance, self-hosted systems programming language delivering up to 33x faster SIMD/GEMM throughput than Clang & Rust with 134.5x smaller binaries." />
   <style>
+    /* Design Tokens: Sleek Dark Systems-Engineering Palette */
     :root {
       --bg: #0b0e14;
       --surface: #131822;
@@ -21,33 +22,62 @@
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* Nav */
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Navigation */
     header {
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 14, 20, 0.9);
-      backdrop-filter: blur(10px);
+      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 50;
     }
+
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
+      min-height: 64px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
     }
+
     .brand {
       display: flex;
       align-items: center;
@@ -57,104 +87,174 @@
       letter-spacing: -0.02em;
       color: var(--text);
     }
+
     .brand-badge {
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid rgba(255, 123, 41, 0.35);
       font-family: var(--mono);
       font-size: 0.72rem;
-      padding: 2px 8px;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
     }
-    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
 
-    /* Hero */
-    .hero { padding: 76px 0 56px; border-bottom: 1px solid var(--border); }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      padding: 6px 4px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 18% 12%, rgba(255, 123, 41, 0.08), transparent 45%),
+                  radial-gradient(circle at 82% 20%, rgba(52, 211, 153, 0.06), transparent 45%);
+    }
+
     .pill {
       display: inline-block;
       background: var(--green-soft);
       color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      border: 1px solid rgba(52, 211, 153, 0.32);
       font-family: var(--mono);
       font-size: 0.78rem;
-      padding: 4px 12px;
+      font-weight: 600;
+      padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 20px;
     }
+
     h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-size: clamp(2.1rem, 5vw, 3.55rem);
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -0.03em;
       max-width: 860px;
       margin-bottom: 20px;
     }
-    h1 span { color: var(--accent); }
-    .subtitle {
-      font-size: 1.12rem;
-      color: var(--muted);
-      max-width: 740px;
-      margin-bottom: 34px;
+
+    h1 span {
+      color: var(--accent);
     }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 750px;
+      margin-bottom: 36px;
+    }
+
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 12px;
     }
+
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
+
+    .stat-card:hover {
+      border-color: rgba(255, 123, 41, 0.45);
+      transform: translateY(-2px);
+    }
+
     .stat-value {
       font-family: var(--mono);
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-    .stat-label { font-size: 0.88rem; color: var(--muted); }
 
-    /* Sections */
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .stat-card:nth-child(2) .stat-value,
+    .stat-card:nth-child(4) .stat-value {
+      color: var(--green);
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Content Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
     h2 {
       font-size: 1.85rem;
       font-weight: 750;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
-    .section-desc { color: var(--muted); max-width: 780px; margin-bottom: 28px; }
 
-    /* Stack Cards */
+    .section-desc {
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    /* Ecosystem Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
     }
-    .card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--text); }
-    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
     .tag {
       display: inline-block;
       font-family: var(--mono);
       font-size: 0.75rem;
+      font-weight: 600;
       color: var(--blue);
       background: rgba(96, 165, 250, 0.12);
-      padding: 2px 8px;
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      padding: 3px 9px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    /* Tables */
+    /* Benchmark Environment & Responsive Tables */
     .env-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -163,37 +263,81 @@
       font-family: var(--mono);
       font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 26px;
       overflow-x: auto;
     }
+
+    .env-box strong {
+      color: var(--text);
+    }
+
+    .sub-heading {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     .table-wrap {
+      width: 100%;
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface);
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 680px;
+    }
+
     th, td {
       padding: 13px 16px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
+
     th {
       background: var(--surface-alt);
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    tr:last-child td { border-bottom: none; }
-    .mono { font-family: var(--mono); font-size: 0.85rem; }
-    .win { color: var(--green); font-weight: 700; }
-    .highlight { color: var(--accent); font-weight: 700; }
-    .note { color: var(--muted); font-size: 0.85rem; }
 
-    /* License */
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+
+    .win {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Licensing Section */
     .license-banner {
       background: var(--green-soft);
       border: 1px solid rgba(52, 211, 153, 0.35);
@@ -203,10 +347,20 @@
       color: var(--text);
       font-weight: 500;
     }
+
     .license-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
+    }
+
+    code {
+      font-family: var(--mono);
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      color: var(--blue);
     }
 
     /* Footer */
@@ -217,283 +371,315 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="container nav">
-    <div class="brand">
-      RAAM <span class="brand-badge">STAGE 3 SELF-HOSTED</span>
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        RAAM <span class="brand-badge">STAGE 3 SELF-HOSTED</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#architecture">Ecosystem</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#footprint">Binary Size</a>
+        <a href="#licensing">Licensing</a>
+      </nav>
     </div>
-    <nav class="nav-links">
-      <a href="#architecture">Ecosystem</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="#footprint">Binary Size</a>
-      <a href="#licensing">Licensing</a>
-    </nav>
-  </div>
-</header>
+  </header>
 
-<main>
-  <section class="hero">
-    <div class="container">
-      <div class="pill">Self-Hosted Native Compiler &bull; Zero Garbage Collection &bull; Bare-Metal Ready</div>
-      <h1>Systems, AI &amp; UI Performance at <span>Zero Runtime Overhead</span>.</h1>
-      <p class="subtitle">
-        Raam is a compiled, statically-typed programming language engineered for bare-metal systems, deterministic arena memory management, native SIMD tensor kernels, and ultra-compact standalone binaries—without LLVM bloat or hidden runtime overhead.
-      </p>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill">Self-Hosted Native Compiler &bull; Zero Garbage Collection &bull; Bare-Metal Ready</div>
+        <h1>Systems, AI &amp; UI Performance at <span>Zero Runtime Overhead</span>.</h1>
+        <p class="subtitle">
+          Raam is a compiled, statically-typed programming language engineered for bare-metal systems, deterministic arena memory management, native SIMD tensor kernels, and ultra-compact standalone binaries—without LLVM bloat or hidden runtime overhead.
+        </p>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-value">37.78 GFLOP/s</div>
-          <div class="stat-label">GEMM-512 (4T) — 23.6x faster than Clang &amp; 33.1x faster than Rust</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">4,111 Bytes</div>
-          <div class="stat-label">Standalone Linux ELF64 executable (7,168 B on Windows PE32+)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">134.5x Smaller</div>
-          <div class="stat-label">Full 13-benchmark suite in 38.9 KB vs Rust's 5.23 MB binary</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">10 / 11 Wins</div>
-          <div class="stat-label">Outperforms native Clang -O3 &amp; Rust opt-level=3 across AI, RAM &amp; Disk</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">37.78 GFLOP/s</div>
+            <div class="stat-label">GEMM-512 (4T) — 23.6x faster than Clang &amp; 33.1x faster than Rust</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4,111 Bytes</div>
+            <div class="stat-label">Standalone Linux ELF64 executable (7,168 B on Windows PE32+)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">134.5x Smaller</div>
+            <div class="stat-label">Full 13-benchmark suite in 38.9 KB vs Rust's 5.23 MB binary</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">10 / 11 Wins</div>
+            <div class="stat-label">Outperforms native Clang -O3 &amp; Rust opt-level=3 across AI, RAM &amp; Disk</div>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section id="architecture">
+      <div class="container">
+        <h2>The Raam Ecosystem</h2>
+        <p class="section-desc">Designed from the ground up as a unified, zero-dependency vertical stack for systems software, high-throughput AI compute, and deterministic user interfaces.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">COMPILER &bull; ramc</span>
+            <h3>Self-Hosted Native Codegen</h3>
+            <p>Compiles directly to native x86-64 machine code (PE32+ &amp; ELF64) with explicit SIMD vectorization, cache-aware loop scheduling, and sub-second self-compilation.</p>
+          </div>
+          <div class="card">
+            <span class="tag">MEMORY &bull; Deterministic</span>
+            <h3>Zero-Overhead Ownership &amp; Arenas</h3>
+            <p>Eliminates garbage collection pauses and reference-counting overhead through compile-time ownership verification and linear frame arenas.</p>
+          </div>
+          <div class="card">
+            <span class="tag">STACK &bull; Siya UI &amp; Hanuman OS</span>
+            <h3>Native UI &amp; Kernel Targets</h3>
+            <p>Built to power <strong>Siya UI</strong> (hardware-accelerated deterministic rendering) and <strong>Hanuman OS</strong> (bare-metal kernel execution with zero external runtime dependencies).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Benchmarks Section -->
+    <section id="benchmarks">
+      <div class="container">
+        <h2>Verified Compiler Benchmarks</h2>
+        <p class="section-desc">All benchmarks run on identical hardware with deterministic checksum verification across native toolchains.</p>
+        <div class="env-box">
+          <strong>Toolchains:</strong> Python 3.12.10 &bull; clang 23.1.7 (-O3 -march=native) &bull; rustc 1.100.1 (-C opt-level=3 -C target-cpu=native) &bull; Raam Stage 0 &amp; Raam Stage 3 (Self-Hosted)
+        </div>
+
+        <h3 class="sub-heading">1. AI &amp; SIMD Matrix / Tensor Kernels (Lower Time = Better)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workload</th>
+                <th>Raam Stage 0</th>
+                <th>Raam Stage 3</th>
+                <th>Clang 23.1.7 (-O3)</th>
+                <th>Rust 1.100.1</th>
+                <th>Key Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>gemm_96</strong> (1T, 80x)</td>
+                <td class="mono">—</td>
+                <td class="mono win">5.72 ms (24.74 GFLOP/s)</td>
+                <td class="mono">~94.5 ms</td>
+                <td class="mono">~85.7 ms</td>
+                <td class="highlight">16.52x vs Clang &bull; 14.98x vs Rust &bull; 5379x vs Python</td>
+              </tr>
+              <tr>
+                <td><strong>gemm_256</strong> (4T, 20x)</td>
+                <td class="mono">—</td>
+                <td class="mono win">22.20 ms (30.23 GFLOP/s)</td>
+                <td class="mono">~344.8 ms</td>
+                <td class="mono">~301.9 ms</td>
+                <td class="highlight">15.53x vs Clang &bull; 13.60x vs Rust</td>
+              </tr>
+              <tr>
+                <td><strong>gemm_512</strong> (4T, 5x)</td>
+                <td class="mono win">35.52 ms (37.78 GFLOP/s)</td>
+                <td class="mono win">69.38 ms</td>
+                <td class="mono">~838.6 ms</td>
+                <td class="mono">~1,174 ms</td>
+                <td class="highlight">S0: 23.61x vs Clang, 33.06x vs Rust &bull; S3: 12.09x vs Clang</td>
+              </tr>
+              <tr>
+                <td><strong>4M f32 Dot</strong> (1T / 4T)</td>
+                <td class="mono win">46.50 / 40.91 ms</td>
+                <td class="mono win">50.11 / 43.68 ms</td>
+                <td class="mono">126.85 / 51.09 ms</td>
+                <td class="mono">101.63 / 48.31 ms</td>
+                <td class="highlight">Both Stage 0 &amp; Stage 3 beat Clang &amp; Rust</td>
+              </tr>
+              <tr>
+                <td><strong>4M Trit Dense</strong> (4T, 100x)</td>
+                <td class="mono win">7.65 ms</td>
+                <td class="mono win">10.03 ms</td>
+                <td class="mono">35.62 ms</td>
+                <td class="mono">38.62 ms</td>
+                <td class="highlight">4.65x vs Clang &bull; 5.05x vs Rust</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">2. Scalar, General RAM &amp; Buffered Disk I/O</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workload</th>
+                <th>Raam Stage 0</th>
+                <th>Raam Stage 3</th>
+                <th>Clang / C11 / Rust / Python</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>50M Euler</strong> (1T / 4T)</td>
+                <td class="mono win">386.33 / 114.80 ms</td>
+                <td class="mono">423.06 / 137.01 ms</td>
+                <td class="mono">Clang: 403.40 / 116.10 ms</td>
+                <td class="highlight">Stage 0 beats Clang -O3 on both 1T &amp; 4T</td>
+              </tr>
+              <tr>
+                <td><strong>1M f64 AXPY</strong> (1T / 4T)</td>
+                <td class="mono win">78.20 / 70.19 ms</td>
+                <td class="mono">—</td>
+                <td class="mono">Clang: 90.17 / 74.24 ms &bull; Rust 4T: 70.23 ms</td>
+                <td class="highlight">Beats Clang -O3; matches Rust 4T</td>
+              </tr>
+              <tr>
+                <td><strong>QuickSort 500K</strong> (1T / 4T)</td>
+                <td class="mono win">48.03 ms (1T)</td>
+                <td class="mono">56.11 ms (1T) / 29.58 ms (4T)</td>
+                <td class="mono">Rust 1T: 48.76 ms</td>
+                <td class="highlight">S0 beats Rust; 6.39x faster than Python list.sort()</td>
+              </tr>
+              <tr>
+                <td><strong>HashMap 250K</strong> (1T)</td>
+                <td class="mono win">24.22 ms</td>
+                <td class="mono win">42.20 ms</td>
+                <td class="mono">Rust std::HashMap: 44.36 ms</td>
+                <td class="highlight">1.83x faster than Rust std (S0); S3 also beats Rust</td>
+              </tr>
+              <tr>
+                <td><strong>Buffered Disk 8M</strong> (1T)</td>
+                <td class="mono win">49.66 ms</td>
+                <td class="mono win">63.63 ms</td>
+                <td class="mono">C11: 71.52 ms</td>
+                <td class="highlight">1.44x (S0) &amp; 1.12x (S3) faster than C11 stdio</td>
+              </tr>
+              <tr>
+                <td><strong>LZ77 1M</strong> (1T)</td>
+                <td class="mono">3.13 ms</td>
+                <td class="mono">6.72 ms</td>
+                <td class="mono">C11: 1.23 ms &bull; Python C-zlib: ~15.0 ms</td>
+                <td class="note">4.79x faster than Python C-zlib; C11 scalar loop currently leads</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Binary Footprint Section -->
+    <section id="footprint">
+      <div class="container">
+        <h2>Executable Binary Footprint</h2>
+        <p class="section-desc">Zero runtime bloat—ideal for embedded systems, OS kernels, microservices, and instant cold-start deployments.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Target Binary</th>
+                <th>Raam Stage 0</th>
+                <th>Raam Stage 3</th>
+                <th>Clang (Stripped)</th>
+                <th>Rust (Stripped)</th>
+                <th>Footprint Advantage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hello World (Windows PE32+)</strong></td>
+                <td class="mono win">7,168 B</td>
+                <td class="mono win">7,168 B</td>
+                <td class="mono">9,216 B</td>
+                <td class="mono">872,448 B</td>
+                <td class="highlight">121.7x smaller than Rust</td>
+              </tr>
+              <tr>
+                <td><strong>Hello World (Linux ELF64)</strong></td>
+                <td class="mono win">4,112 B</td>
+                <td class="mono win">4,111 B</td>
+                <td class="mono">—</td>
+                <td class="mono">—</td>
+                <td class="highlight">Fits inside a single 4 KB memory page + 15 B</td>
+              </tr>
+              <tr>
+                <td><strong>Full 13-Benchmark Suite</strong></td>
+                <td class="mono win">38,912 B</td>
+                <td class="mono win">43,520 B</td>
+                <td class="mono">84,480 B</td>
+                <td class="mono">5,234,299 B</td>
+                <td class="highlight">134.5x smaller than Rust &bull; 2.17x smaller than Clang</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Licensing Section -->
+    <section id="licensing">
+      <div class="container">
+        <h2>Licensing &amp; Developer Freedom</h2>
+        <p class="section-desc">Structured so every developer can freely build commercial applications while keeping the core compiler and OS ecosystem open.</p>
+
+        <div class="license-banner">
+          <strong>Developer Guarantee:</strong> Applications, websites, games, and commercial software built using Raam belong <strong>100% to you</strong>. Linking against the Raam standard library and runtime imposes zero copyleft obligations on your software.
+        </div>
+
+        <div class="license-grid">
+          <div class="card">
+            <span class="tag">STDLIB &amp; RUNTIME</span>
+            <h3>Apache-2.0 (with LLVM Exception)</h3>
+            <p>Permissive commercial-friendly license with explicit patent grant and patent retaliation protection. Build and distribute proprietary or open-source software freely.</p>
+          </div>
+          <div class="card">
+            <span class="tag">COMPILER, SIYA UI &amp; HANUMAN OS</span>
+            <h3>AGPL-3.0-or-later + Commercial License</h3>
+            <p>Protects the core compiler (<code>ramc</code>), <code>Siya UI</code>, and <code>Hanuman OS</code> against proprietary forks and closed cloud hosting. Commercial licenses are available directly from <strong>Uttam Gupta</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer (No Private GitHub Handle Exposed) -->
+  <footer class="container">
+    <div>&copy; 2026 <strong>Uttam Gupta</strong>. All rights reserved. Official domain: <strong>raam-lang.com</strong></div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>Public Compiler &amp; SDK Release: Coming Soon</span>
     </div>
-  </section>
-
-  <section id="architecture">
-    <div class="container">
-      <h2>The Raam Ecosystem</h2>
-      <p class="section-desc">Designed from the ground up as a unified, zero-dependency vertical stack for systems software, high-throughput AI compute, and deterministic user interfaces.</p>
-      <div class="grid-3">
-        <div class="card">
-          <span class="tag">COMPILER &bull; ramc</span>
-          <h3>Self-Hosted Native Codegen</h3>
-          <p>Compiles directly to native x86-64 machine code (PE32+ &amp; ELF64) with explicit SIMD vectorization, cache-aware loop scheduling, and sub-second self-compilation.</p>
-        </div>
-        <div class="card">
-          <span class="tag">MEMORY &bull; Deterministic</span>
-          <h3>Zero-Overhead Ownership &amp; Arenas</h3>
-          <p>Eliminates garbage collection pauses and reference-counting overhead through compile-time ownership verification and linear frame arenas.</p>
-        </div>
-        <div class="card">
-          <span class="tag">STACK &bull; Siya UI &amp; Hanuman OS</span>
-          <h3>Native UI &amp; Kernel Targets</h3>
-          <p>Built to power <strong>Siya UI</strong> (hardware-accelerated deterministic rendering) and <strong>Hanuman OS</strong> (bare-metal kernel execution with zero external runtime dependencies).</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="benchmarks">
-    <div class="container">
-      <h2>Verified Compiler Benchmarks</h2>
-      <p class="section-desc">All benchmarks run on identical hardware and deterministic checksum verification across native toolchains.</p>
-      <div class="env-box">
-        <strong>Toolchains:</strong> Python 3.12.10 &bull; clang 23.1.7 (-O3 -march=native) &bull; rustc 1.100.1 (-C opt-level=3 -C target-cpu=native) &bull; Raam Stage 0 &amp; Raam Stage 3 (Self-Hosted)
-      </div>
-
-      <h3 style="margin-bottom: 12px; font-size: 1.1rem;">1. AI &amp; SIMD Matrix / Tensor Kernels (Lower Time = Better)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Workload</th>
-              <th>Raam Stage 0</th>
-              <th>Raam Stage 3</th>
-              <th>Clang 23.1.7 (-O3)</th>
-              <th>Rust 1.100.1</th>
-              <th>Key Result</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>gemm_96</strong> (1T, 80x)</td>
-              <td class="mono">—</td>
-              <td class="mono win">5.72 ms (24.74 GFLOP/s)</td>
-              <td class="mono">~94.5 ms</td>
-              <td class="mono">~85.7 ms</td>
-              <td class="highlight">16.52x vs Clang &bull; 14.98x vs Rust &bull; 5379x vs Python</td>
-            </tr>
-            <tr>
-              <td><strong>gemm_256</strong> (4T, 20x)</td>
-              <td class="mono">—</td>
-              <td class="mono win">22.20 ms (30.23 GFLOP/s)</td>
-              <td class="mono">~344.8 ms</td>
-              <td class="mono">~301.9 ms</td>
-              <td class="highlight">15.53x vs Clang &bull; 13.60x vs Rust</td>
-            </tr>
-            <tr>
-              <td><strong>gemm_512</strong> (4T, 5x)</td>
-              <td class="mono win">35.52 ms (37.78 GFLOP/s)</td>
-              <td class="mono win">69.38 ms</td>
-              <td class="mono">~838.6 ms</td>
-              <td class="mono">~1,174 ms</td>
-              <td class="highlight">S0: 23.61x vs Clang, 33.06x vs Rust &bull; S3: 12.09x vs Clang</td>
-            </tr>
-            <tr>
-              <td><strong>4M f32 Dot</strong> (1T / 4T)</td>
-              <td class="mono win">46.50 / 40.91 ms</td>
-              <td class="mono win">50.11 / 43.68 ms</td>
-              <td class="mono">126.85 / 51.09 ms</td>
-              <td class="mono">101.63 / 48.31 ms</td>
-              <td class="highlight">Both Stage 0 &amp; Stage 3 beat Clang &amp; Rust</td>
-            </tr>
-            <tr>
-              <td><strong>4M Trit Dense</strong> (4T, 100x)</td>
-              <td class="mono win">7.65 ms</td>
-              <td class="mono win">10.03 ms</td>
-              <td class="mono">35.62 ms</td>
-              <td class="mono">38.62 ms</td>
-              <td class="highlight">4.65x vs Clang &bull; 5.05x vs Rust</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3 style="margin-bottom: 12px; font-size: 1.1rem;">2. Scalar, General RAM &amp; Buffered Disk I/O</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Workload</th>
-              <th>Raam Stage 0</th>
-              <th>Raam Stage 3</th>
-              <th>Clang / C11 / Rust / Python</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>50M Euler</strong> (1T / 4T)</td>
-              <td class="mono win">386.33 / 114.80 ms</td>
-              <td class="mono">423.06 / 137.01 ms</td>
-              <td class="mono">Clang: 403.40 / 116.10 ms</td>
-              <td class="highlight">Stage 0 beats Clang -O3 on both 1T &amp; 4T</td>
-            </tr>
-            <tr>
-              <td><strong>1M f64 AXPY</strong> (1T / 4T)</td>
-              <td class="mono win">78.20 / 70.19 ms</td>
-              <td class="mono">—</td>
-              <td class="mono">Clang: 90.17 / 74.24 ms &bull; Rust 4T: 70.23 ms</td>
-              <td class="highlight">Beats Clang -O3; matches Rust 4T</td>
-            </tr>
-            <tr>
-              <td><strong>QuickSort 500K</strong> (1T / 4T)</td>
-              <td class="mono win">48.03 ms (1T)</td>
-              <td class="mono">56.11 ms (1T) / 29.58 ms (4T)</td>
-              <td class="mono">Rust 1T: 48.76 ms</td>
-              <td class="highlight">S0 beats Rust; 6.39x faster than Python list.sort()</td>
-            </tr>
-            <tr>
-              <td><strong>HashMap 250K</strong> (1T)</td>
-              <td class="mono win">24.22 ms</td>
-              <td class="mono win">42.20 ms</td>
-              <td class="mono">Rust std::HashMap: 44.36 ms</td>
-              <td class="highlight">1.83x faster than Rust std (S0); S3 also beats Rust</td>
-            </tr>
-            <tr>
-              <td><strong>Buffered Disk 8M</strong> (1T)</td>
-              <td class="mono win">49.66 ms</td>
-              <td class="mono win">63.63 ms</td>
-              <td class="mono">C11: 71.52 ms</td>
-              <td class="highlight">1.44x (S0) &amp; 1.12x (S3) faster than C11 stdio</td>
-            </tr>
-            <tr>
-              <td><strong>LZ77 1M</strong> (1T)</td>
-              <td class="mono">3.13 ms</td>
-              <td class="mono">6.72 ms</td>
-              <td class="mono">C11: 1.23 ms &bull; Python C-zlib: ~15.0 ms</td>
-              <td class="note">4.79x faster than Python C-zlib; C11 scalar loop currently leads</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="footprint">
-    <div class="container">
-      <h2>Executable Binary Footprint</h2>
-      <p class="section-desc">Zero runtime bloat—ideal for embedded systems, OS kernels, microservices, and instant cold-start deployments.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Target Binary</th>
-              <th>Raam Stage 0</th>
-              <th>Raam Stage 3</th>
-              <th>Clang (Stripped)</th>
-              <th>Rust (Stripped)</th>
-              <th>Footprint Advantage</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Hello World (Windows PE32+)</strong></td>
-              <td class="mono win">7,168 B</td>
-              <td class="mono win">7,168 B</td>
-              <td class="mono">9,216 B</td>
-              <td class="mono">872,448 B</td>
-              <td class="highlight">121.7x smaller than Rust</td>
-            </tr>
-            <tr>
-              <td><strong>Hello World (Linux ELF64)</strong></td>
-              <td class="mono win">4,112 B</td>
-              <td class="mono win">4,111 B</td>
-              <td class="mono">—</td>
-              <td class="mono">—</td>
-              <td class="highlight">Fits inside a single 4 KB memory page + 15 B</td>
-            </tr>
-            <tr>
-              <td><strong>Full 13-Benchmark Suite</strong></td>
-              <td class="mono win">38,912 B</td>
-              <td class="mono win">43,520 B</td>
-              <td class="mono">84,480 B</td>
-              <td class="mono">5,234,299 B</td>
-              <td class="highlight">134.5x smaller than Rust &bull; 2.17x smaller than Clang</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="licensing">
-    <div class="container">
-      <h2>Licensing &amp; Developer Freedom</h2>
-      <p class="section-desc">Structured so every developer can freely build commercial applications while keeping the core compiler and OS ecosystem open.</p>
-
-      <div class="license-banner">
-        <strong>Developer Guarantee:</strong> Applications, websites, games, and commercial software built using Raam belong <strong>100% to you</strong>. Linking against the Raam standard library and runtime imposes zero copyleft obligations on your software.
-      </div>
-
-      <div class="license-grid">
-        <div class="card">
-          <span class="tag">STDLIB &amp; RUNTIME</span>
-          <h3>Apache-2.0 (with LLVM Exception)</h3>
-          <p>Permissive commercial-friendly license with explicit patent grant and patent retaliation protection. Build and distribute proprietary or open-source software freely.</p>
-        </div>
-        <div class="card">
-          <span class="tag">COMPILER, SIYA UI &amp; HANUMAN OS</span>
-          <h3>AGPL-3.0-or-later + Commercial License</h3>
-          <p>Protects the core compiler (<code>ramc</code>), <code>Siya UI</code>, and <code>Hanuman OS</code> against proprietary forks and closed cloud hosting. Commercial licenses are available directly from <strong>Uttam Gupta</strong>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="container">
-  <div>&copy; 2026 <strong>Uttam Gupta</strong>. All rights reserved. Official domain: <strong>raam-lang.com</strong></div>
-  <div>GitHub: <a href="https://github.com/ugnature" target="_blank" rel="noopener">github.com/ugnature</a></div>
-</footer>
+  </footer>
 
 </body>
 </html>
