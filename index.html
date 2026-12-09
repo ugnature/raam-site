@@ -954,106 +954,82 @@
       font-weight: 700;
     }
 
-    /* Clean Vertical Timeline Roadmap */
-    .timeline {
-      position: relative;
-      padding-left: 34px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    /* Simple, Lightweight 4-Step Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
     }
 
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 11px;
-      top: 10px;
-      bottom: 10px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--win-green), var(--saffron), var(--sky), var(--gold));
-    }
-
-    .tl-item {
-      position: relative;
+    .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .tl-node {
-      position: absolute;
-      left: -30px;
-      top: 22px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 3px solid var(--win-green);
-    }
+    .step-card.done { border-top: 3px solid var(--win-green); }
+    .step-card.next { border-top: 3px solid var(--saffron); }
+    .step-card.plan { border-top: 3px solid var(--sky); }
+    .step-card.future { border-top: 3px solid var(--gold); }
 
-    .tl-item.active .tl-node {
-      border-color: var(--saffron);
-      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22);
-    }
-
-    .tl-item.planned .tl-node { border-color: var(--sky); }
-    .tl-item.horizon .tl-node { border-color: var(--gold); }
-
-    .tl-top {
+    .step-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 6px;
     }
 
-    .tl-phase {
+    .step-phase {
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--text);
     }
 
-    .tl-badge {
+    .step-badge {
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
-    .tl-badge.done { color: var(--win-green); background: var(--win-green-bg); }
-    .tl-badge.next { color: var(--saffron); background: var(--saffron-soft); }
-    .tl-badge.plan { color: var(--sky); background: var(--sky-soft); }
-    .tl-badge.future { color: var(--gold); background: var(--gold-soft); }
+    .step-badge.done { color: var(--win-green); background: var(--win-green-bg); }
+    .step-badge.next { color: var(--saffron); background: var(--saffron-soft); }
+    .step-badge.plan { color: var(--sky); background: var(--sky-soft); }
+    .step-badge.future { color: var(--gold); background: var(--gold-soft); }
 
-    .tl-item h3 {
-      font-size: 1.08rem;
+    .step-card h3 {
+      font-size: 1.05rem;
       font-weight: 750;
-      margin-bottom: 6px;
+      color: var(--text);
     }
 
-    .tl-item p {
-      font-size: 0.9rem;
+    .step-card p {
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      line-height: 1.5;
     }
 
     .tag-cloud {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
     }
 
     .mini-tag {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text);
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
     }
 
@@ -1210,7 +1186,7 @@
 
         <div class="hero-actions">
           <a href="#benchmarks" class="btn btn-primary">See Traffic-Light Benchmarks</a>
-          <a href="#roadmap" class="btn btn-secondary">View Build Roadmap</a>
+          <a href="#roadmap" class="btn btn-secondary">View Simple Roadmap</a>
         </div>
 
         <div class="stats-grid">
@@ -1240,7 +1216,7 @@
         <div class="eyebrow">Phase 7.5 Verified Results</div>
         <h2>Clear 3-Color Performance Rankings</h2>
         <p class="section-desc">
-          To make every benchmark effortless to read at a glance, every contender is color-coded by rank: <strong>Green</strong> wins 1st place, <strong>Yellow</strong> finishes 2nd (medium), and <strong>Red</strong> finishes 3rd (slower).
+          Every benchmark is color-coded by rank so anyone can read it in seconds: <strong>Green</strong> wins 1st place, <strong>Yellow</strong> finishes 2nd (medium), and <strong>Red</strong> finishes 3rd (slower).
         </p>
 
         <!-- Explicit 3-Color Traffic-Light Legend -->
@@ -1539,89 +1515,76 @@
       </div>
     </section>
 
-    <!-- Clean Vertical Timeline Roadmap -->
+    <!-- Simple, Lightweight 4-Step Roadmap -->
     <section id="roadmap">
       <div class="container">
-        <div class="eyebrow">Execution Plan</div>
-        <h2>Engineering Roadmap (Phase 7.5 &rarr; 10)</h2>
+        <div class="eyebrow">Build Plan</div>
+        <h2>Simple 4-Step Roadmap</h2>
         <p class="section-desc">
-          A clear, step-by-step build sequence—from self-hosted compiler parity and zero-overhead safety to <strong>Siya UI</strong>, 50B+ local AI, and <strong>Hanuman OS</strong>.
+          Step by step: first lock the compiler, then speed up every loop, build <strong>Siya UI</strong> &amp; local AI, and finally launch <strong>Hanuman OS</strong>.
         </p>
 
-        <div class="timeline">
-          <div class="tl-item">
-            <span class="tl-node"></span>
-            <div class="tl-top">
-              <span class="tl-phase">PHASE 7.5 (M7.5.1–M7.5.5)</span>
-              <span class="tl-badge done">COMPLETE &bull; 116/116 TESTS</span>
+        <div class="roadmap-grid">
+          <div class="step-card done">
+            <div class="step-top">
+              <span class="step-phase">STEP 1 &bull; PHASE 7.5</span>
+              <span class="step-badge done">DONE (116/116)</span>
             </div>
-            <h3>Language Stabilization, Developer Love DX &amp; Global Benchmarks</h3>
+            <h3>Self-Hosted Compiler &amp; LSP</h3>
             <p>
-              Option 1 Dual License (<code>AGPL-3.0</code> + <code>Apache-2.0</code> stdlib), colorful multi-span causal errors, <code>--debug</code> panic traces (<code>exit 101</code>), zero-npm VS Code extension + LSP, <code>dyn Trait</code>/<code>FnMut</code>, self-hosted <code>fmt/test/check/audit/pkg/lsp</code>, and verified Stage 0 / Stage 3 global benchmarks.
+              Core language, VS Code extension, and global benchmarks are complete and verified.
             </p>
             <div class="tag-cloud">
+              <span class="mini-tag">Self-Hosted</span>
+              <span class="mini-tag">VS Code LSP</span>
               <span class="mini-tag">116/116 Tests</span>
-              <span class="mini-tag">Zero-npm VS Code LSP</span>
-              <span class="mini-tag">dyn Trait &amp; FnMut</span>
-              <span class="mini-tag">S0 / S3 Parity</span>
             </div>
           </div>
 
-          <div class="tl-item active">
-            <span class="tl-node"></span>
-            <div class="tl-top">
-              <span class="tl-phase">PHASE 7.8 (M7.8.1–M7.8.4)</span>
-              <span class="tl-badge next">NEXT ACTIVE</span>
+          <div class="step-card next">
+            <div class="step-top">
+              <span class="step-phase">STEP 2 &bull; PHASE 7.8</span>
+              <span class="step-badge next">NEXT UP</span>
             </div>
-            <h3>Auto-SIMD/BCE/SROA Parity, F5 Debugger &amp; Pāṇini Nyāya Prover</h3>
+            <h3>Auto-SIMD &amp; F5 Debugger</h3>
             <p>
-              SSA Auto-Vectorization (AVX2/SSE/32-byte scan), SROA scalar array promotion, aggressive <code>0..N</code> Bounds Check Elimination (matching/beating Clang &amp; Rust without disabling safety), <code>.pdb/DWARF/ramc debug</code> F5 breakpoints &amp; live watches, plus compile-time Nyāya overflow/contract proofs &amp; Anuvṛtti scoping.
+              Making scalar loops auto-vectorize faster (with safety ON) and adding visual F5 breakpoints.
             </p>
             <div class="tag-cloud">
-              <span class="mini-tag">Auto-SIMD &amp; Byte-Scan</span>
-              <span class="mini-tag">SROA Promotion</span>
-              <span class="mini-tag">0..N BCE</span>
-              <span class="mini-tag">F5 DAP Debugger</span>
-              <span class="mini-tag">Nyāya Prover</span>
+              <span class="mini-tag">Auto-SIMD &amp; BCE</span>
+              <span class="mini-tag">F5 Breakpoints</span>
+              <span class="mini-tag">Nyāya Proofs</span>
             </div>
           </div>
 
-          <div class="tl-item planned">
-            <span class="tl-node"></span>
-            <div class="tl-top">
-              <span class="tl-phase">PHASE 8A – 8C</span>
-              <span class="tl-badge plan">PLANNED TRACK</span>
+          <div class="step-card plan">
+            <div class="step-top">
+              <span class="step-phase">STEP 3 &bull; PHASE 8</span>
+              <span class="step-badge plan">PLANNED</span>
             </div>
-            <h3>Production Stdlib, GPU Compute, Siya UI &amp; 50B+ Local AI</h3>
+            <h3>Siya UI, GPU &amp; Local AI</h3>
             <p>
-              <strong>8A:</strong> <code>std::math/df/http/robotics</code>, async <code>IOCP/io_uring</code>, audited TLS 1.3 + Post-Quantum Crypto (ML-KEM/ML-DSA), self-hosted ARM64 (NEON/SVE2).<br />
-              <strong>8B:</strong> SPIR-V/Vulkan/PTX GPU (<code>on gpu</code>) + <strong>Siya UI</strong> (Frame Arena SDF + Devanagari/HarfBuzz).<br />
-              <strong>8C:</strong> <code>raam::llm</code> SSD-streamed 7B–50B+ AI, Android APK, Mach-O &amp; VS Code <code>.vsix</code>.
+              Native 120+ FPS Siya UI framework, Vulkan/PTX GPU compute, and SSD-streamed 7B–50B+ LLMs.
             </p>
             <div class="tag-cloud">
-              <span class="mini-tag">std::math / df / http</span>
-              <span class="mini-tag">IOCP / io_uring</span>
-              <span class="mini-tag">Siya UI (SDF)</span>
-              <span class="mini-tag">Vulkan / PTX GPU</span>
-              <span class="mini-tag">raam::llm (7B–50B+)</span>
+              <span class="mini-tag">Siya UI</span>
+              <span class="mini-tag">GPU Compute</span>
+              <span class="mini-tag">Local AI (50B+)</span>
             </div>
           </div>
 
-          <div class="tl-item horizon">
-            <span class="tl-node"></span>
-            <div class="tl-top">
-              <span class="tl-phase">PHASE 9 – 10</span>
-              <span class="tl-badge future">OS &amp; 2050+ HORIZON</span>
+          <div class="step-card future">
+            <div class="step-top">
+              <span class="step-phase">STEP 4 &bull; PHASE 9–10</span>
+              <span class="step-badge future">FUTURE OS</span>
             </div>
-            <h3>Hanuman Exokernel OS, Prāṇa Stasis &amp; Formal Verification</h3>
+            <h3>Hanuman Exokernel OS</h3>
             <p>
-              <strong>Phase 9:</strong> UEFI/Multiboot2 exokernel (<code>&lt; 1 MB</code>), 4-level VMM + IOMMU, SMP + <code>deadline(dt)</code>, NVMe zero-copy DMA, Prāṇa Stasis freeze/resume, hosted Siya compositor + Linux/Win32/Android shims.<br />
-              <strong>Phase 10:</strong> RISC-V RVV, NPU <code>trit/fp8</code> systolic targets, formal SMT equivalence proofs &amp; fault-tolerant QPU orchestration.
+              A tiny (&lt; 1 MB) standalone OS powered by Siya UI, zero-copy NVMe, and next-gen NPU/RISC-V chips.
             </p>
             <div class="tag-cloud">
-              <span class="mini-tag">Hanuman OS (&lt; 1 MB)</span>
-              <span class="mini-tag">NVMe Zero-Copy DMA</span>
-              <span class="mini-tag">Prāṇa Freeze/Resume</span>
+              <span class="mini-tag">Hanuman OS (&lt;1 MB)</span>
+              <span class="mini-tag">Instant Freeze/Resume</span>
               <span class="mini-tag">RISC-V &amp; NPU</span>
             </div>
           </div>
