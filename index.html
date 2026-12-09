@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Raam — Deterministic Systems, AI & UI Programming Language</title>
-  <meta name="description" content="Inspired by Rishi Pāṇini's formal grammar, Raam is a self-hosted systems, AI, and UI programming language delivering up to 33x faster SIMD throughput than Clang & Rust with 134.5x smaller binaries." />
+  <meta name="description" content="Inspired by Rishi Pāṇini's formal grammar, Raam is a Stage 3 self-hosted systems, AI, and UI programming language delivering up to 43.08 GFLOP/s SIMD throughput, 20.3x faster compilation than Rust, and 132.8x smaller native binaries." />
   <style>
     /* Design Tokens: Obsidian Dark + Saffron Copper + Ancient Gold + Emerald */
     :root {
@@ -24,6 +24,7 @@
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.13);
       --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     }
@@ -58,7 +59,7 @@
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -68,7 +69,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(9, 12, 16, 0.9);
+      background: rgba(9, 12, 16, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -112,9 +113,9 @@
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: var(--saffron);
-      background: var(--saffron-soft);
-      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 3px 10px;
       border-radius: 999px;
     }
@@ -122,9 +123,9 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .nav-links a {
@@ -141,7 +142,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 80px 0 64px;
+      padding: 76px 0 64px;
       border-bottom: 1px solid var(--border);
       background:
         radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.09), transparent 42%),
@@ -169,7 +170,7 @@
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.03em;
-      max-width: 900px;
+      max-width: 920px;
       margin-bottom: 22px;
     }
 
@@ -182,7 +183,7 @@
     .hero-sub {
       font-size: 1.12rem;
       color: var(--muted);
-      max-width: 790px;
+      max-width: 810px;
       margin-bottom: 32px;
     }
 
@@ -231,7 +232,7 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
 
@@ -250,7 +251,7 @@
 
     .stat-value {
       font-family: var(--mono);
-      font-size: 1.75rem;
+      font-size: 1.72rem;
       font-weight: 800;
       color: var(--saffron);
       margin-bottom: 6px;
@@ -291,9 +292,9 @@
 
     .section-desc {
       color: var(--muted);
-      max-width: 800px;
+      max-width: 820px;
       font-size: 1.02rem;
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     /* Pāṇinian Foundation Cards */
@@ -527,7 +528,7 @@
       font-weight: 700;
     }
 
-    /* Benchmarks Section */
+    /* Benchmarks Section & Diagonal Line Chart Mode */
     .env-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -537,27 +538,66 @@
       font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 22px;
-      overflow-x: auto;
+      line-height: 1.65;
     }
 
     .env-box strong {
       color: var(--text);
     }
 
+    .bench-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 5px;
+      gap: 5px;
+    }
+
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn:hover {
+      color: var(--text);
+    }
+
+    .view-btn.active {
+      background: linear-gradient(135deg, var(--saffron), #ea580c);
+      color: #090c10;
+    }
+
     .filter-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
     }
 
     .filter-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -574,6 +614,146 @@
       border-color: rgba(249, 115, 22, 0.45);
     }
 
+    /* Diagonal Crossing Line Chart Panel */
+    .chart-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .chart-panel.hidden,
+    .tables-container.hidden {
+      display: none;
+    }
+
+    .chart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .chart-title-wrap h3 {
+      font-size: 1.15rem;
+      font-weight: 750;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .chart-title-wrap p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .chart-dataset-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chart-ds-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chart-ds-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .chart-ds-btn.active {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .legend-swatch {
+      width: 22px;
+      height: 3px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .svg-stage {
+      position: relative;
+      width: 100%;
+      background: #0b0f16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px 6px;
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-line-anim {
+      stroke-dasharray: 1800;
+      stroke-dashoffset: 1800;
+      animation: drawDiagonal 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawDiagonal {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(17, 22, 31, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 20;
+      min-width: 215px;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .bench-group {
       margin-bottom: 28px;
     }
@@ -585,7 +765,21 @@
     .sub-heading {
       font-size: 1.08rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .opt-note {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--sky);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .opt-note strong {
       color: var(--text);
     }
 
@@ -600,21 +794,22 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
-      min-width: 700px;
+      font-size: 0.88rem;
+      min-width: 820px;
     }
 
     th, td {
-      padding: 14px 16px;
+      padding: 13px 15px;
       text-align: left;
       border-bottom: 1px solid var(--border);
+      vertical-align: top;
     }
 
     th {
       background: var(--surface-alt);
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -624,12 +819,12 @@
     }
 
     tbody tr:hover {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.025);
     }
 
     .mono {
       font-family: var(--mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .win {
@@ -644,7 +839,7 @@
 
     .note {
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     /* Binary Size Comparison Bars */
@@ -708,6 +903,107 @@
 
     .bar-rust {
       background: #64748b;
+    }
+
+    /* Engineering Master Plan / Roadmap Section */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .phase-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .phase-card.complete {
+      border-top: 3px solid var(--emerald);
+    }
+
+    .phase-card.active-next {
+      border-top: 3px solid var(--saffron);
+      box-shadow: 0 10px 30px rgba(249, 115, 22, 0.08);
+    }
+
+    .phase-card.planned {
+      border-top: 3px solid var(--sky);
+    }
+
+    .phase-card.horizon {
+      border-top: 3px solid var(--gold);
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .phase-id {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .status-badge {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-complete {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .status-active {
+      color: var(--saffron);
+      background: var(--saffron-soft);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+    }
+
+    .status-planned {
+      color: var(--sky);
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .status-horizon {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+    }
+
+    .phase-card h3 {
+      font-size: 1.08rem;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .phase-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.58;
     }
 
     /* Interactive Licensing Section */
@@ -854,13 +1150,14 @@
       <div class="brand">
         <span class="brand-mark">R</span>
         <span>RAAM</span>
-        <span class="brand-badge">STAGE 3 SELF-HOSTED</span>
+        <span class="brand-badge">PHASE 7.5 &bull; STAGE 3 SELF-HOSTED</span>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#panini">Pāṇinian Roots</a>
         <a href="#action">In Action</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="#footprint">Binary Footprint</a>
+        <a href="#footprint">Footprint</a>
+        <a href="#roadmap">Master Plan</a>
         <a href="#licensing">Licensing</a>
       </nav>
     </div>
@@ -870,33 +1167,33 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <div class="hero-pill">Inspired by Rishi Pāṇini's Formal Grammar &bull; Self-Hosted Native Compiler &bull; Zero GC</div>
+        <div class="hero-pill">Inspired by Rishi Pāṇini's Formal Grammar &bull; 116/116 Tests Verified &bull; Zero GC</div>
         <h1>Deterministic Systems, AI &amp; UI at <span class="accent">Zero Runtime Overhead</span>.</h1>
         <p class="hero-sub">
-          Raam unites the formal, zero-ambiguity precision of Rishi Pāṇini's <em>Aṣṭādhyāyī</em> with modern mechanical sympathy—compiling directly to native x86-64 machine code without LLVM bloat, garbage collection pauses, or hidden runtime tax.
+          Raam unites the formal, zero-ambiguity precision of Rishi Pāṇini's <em>Aṣṭādhyāyī</em> with modern mechanical sympathy—compiling directly to native x86-64 machine code without LLVM bloat, garbage collection pauses, or disabling runtime bounds safety.
         </p>
 
         <div class="hero-actions">
           <a href="#benchmarks" class="btn btn-primary">Explore Verified Benchmarks</a>
-          <a href="#action" class="btn btn-secondary">See Raam in Action</a>
+          <a href="#roadmap" class="btn btn-secondary">View Engineering Master Plan</a>
         </div>
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-value">37.78 GFLOP/s</div>
-            <div class="stat-label">GEMM-512 (4T) — 23.61x faster than Clang &amp; 33.06x faster than Rust</div>
+            <div class="stat-value">43.08 GF/s</div>
+            <div class="stat-label">Stage 3 GEMM-256 (4T) — 17.68x vs OpenMP C11 &amp; 20.66x vs Rust Pool</div>
+          </div>
+          <div class="stat-card win-card">
+            <div class="stat-value">94.5 ms</div>
+            <div class="stat-label">Stage 3 Self-Hosted compile — 18.7x faster than Clang &amp; 20.3x faster than rustc</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">132.8x Smaller</div>
+            <div class="stat-label">Full benchmark binary in 39.4 KB (S0) / 45.0 KB (S3) vs Rust's 5.23 MB</div>
           </div>
           <div class="stat-card win-card">
             <div class="stat-value">4,111 Bytes</div>
-            <div class="stat-label">Standalone Linux ELF64 executable (7,168 B on Windows PE32+)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">134.5x Smaller</div>
-            <div class="stat-label">Full 13-benchmark suite in 38.9 KB vs Rust's 5.23 MB binary</div>
-          </div>
-          <div class="stat-card win-card">
-            <div class="stat-value">10 / 11 Wins</div>
-            <div class="stat-label">Outperforms native Clang -O3 &amp; Rust opt-level=3 across AI, RAM &amp; Disk</div>
+            <div class="stat-label">Standalone Linux ELF64 executable (7,168 B Windows PE32+) with zero libc/CRT</div>
           </div>
         </div>
       </div>
@@ -932,7 +1229,7 @@
             <span class="sanskrit-tag">SŪTRA &bull; MECHANICAL SYMPATHY</span>
             <h3>Zero-Ambiguity Native Execution</h3>
             <p>
-              Unambiguous compile-time rules translate directly into cache-aligned data layouts, explicit SIMD vectorization, and sub-second self-compilation across Windows PE32+ and Linux ELF64 targets.
+              Unambiguous compile-time rules translate directly into cache-aligned data layouts, explicit SIMD vectorization, and sub-100ms self-compilation across Windows PE32+ and Linux ELF64 targets.
             </p>
           </div>
         </div>
@@ -985,140 +1282,244 @@
     <!-- Verified Benchmarks Section -->
     <section id="benchmarks">
       <div class="container">
-        <div class="eyebrow">Reproducible Performance</div>
-        <h2>Verified Compiler Benchmarks</h2>
+        <div class="eyebrow">Reproducible Phase 7.5 Performance</div>
+        <h2>Verified Compiler &amp; Systems Benchmarks</h2>
         <p class="section-desc">
-          All workloads run on identical hardware with deterministic checksum verification across native toolchains.
+          All workloads verified on identical hardware with exact checksum parity across Python 3.12.10, C11 (Clang <code>-O3</code> / OpenMP / Hand-AVX1), Rust (<code>-O3</code> / Persistent Pool), and Sovereign Raam (Stage 0 &amp; Stage 3 Self-Hosted).
         </p>
 
         <div class="env-box">
-          <strong>Toolchains:</strong> Python 3.12.10 &bull; clang 23.1.7 (-O3 -march=native) &bull; rustc 1.100.1 (-C opt-level=3 -C target-cpu=native) &bull; Raam Stage 0 &amp; Raam Stage 3 (Self-Hosted)
+          <strong>Phase 7.5 Optimization Note:</strong> Both Stage 0 and Stage 3 (<code>selfhost/ramc.raam</code>) share <code>KC=64</code> L1d GEMM tiling, SDiv power-of-2 bit-shifts (<code>spectral-norm idiv=0</code>), <code>cast_origins</code> cleanup, inline compare-branch tail-duplication, <code>math::sqrt</code> (<code>sqrtsd</code>), and Chaitin graph-coloring register allocation with <strong>full <code>ud2</code>/debug bounds &amp; canary safety enabled</strong>.
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Benchmark Category Filter">
-          <button class="filter-btn active" type="button" data-filter="all">All Benchmarks (11)</button>
-          <button class="filter-btn" type="button" data-filter="simd">AI &amp; SIMD Kernels (5)</button>
-          <button class="filter-btn" type="button" data-filter="scalar">Scalar, RAM &amp; Disk (6)</button>
-        </div>
+        <div class="bench-controls">
+          <div class="view-switcher" role="group" aria-label="Benchmark View Mode">
+            <button class="view-btn active" type="button" data-view="both">Chart + Tables</button>
+            <button class="view-btn" type="button" data-view="chart">Chart Mode (Diagonal Lines)</button>
+            <button class="view-btn" type="button" data-view="table">Table Mode (Full Data)</button>
+          </div>
 
-        <div class="bench-group" data-category="simd">
-          <h3 class="sub-heading">1. AI &amp; SIMD Matrix / Tensor Kernels (Lower Time = Better)</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Workload</th>
-                  <th>Raam Stage 0</th>
-                  <th>Raam Stage 3</th>
-                  <th>Clang 23.1.7 (-O3)</th>
-                  <th>Rust 1.100.1</th>
-                  <th>Key Result</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>gemm_96</strong> (1T, 80x)</td>
-                  <td class="mono">—</td>
-                  <td class="mono win">5.72 ms (24.74 GFLOP/s)</td>
-                  <td class="mono">~94.5 ms</td>
-                  <td class="mono">~85.7 ms</td>
-                  <td class="highlight">16.52x vs Clang &bull; 14.98x vs Rust &bull; 5379x vs Python</td>
-                </tr>
-                <tr>
-                  <td><strong>gemm_256</strong> (4T, 20x)</td>
-                  <td class="mono">—</td>
-                  <td class="mono win">22.20 ms (30.23 GFLOP/s)</td>
-                  <td class="mono">~344.8 ms</td>
-                  <td class="mono">~301.9 ms</td>
-                  <td class="highlight">15.53x vs Clang &bull; 13.60x vs Rust</td>
-                </tr>
-                <tr>
-                  <td><strong>gemm_512</strong> (4T, 5x)</td>
-                  <td class="mono win">35.52 ms (37.78 GFLOP/s)</td>
-                  <td class="mono win">69.38 ms</td>
-                  <td class="mono">~838.6 ms</td>
-                  <td class="mono">~1,174 ms</td>
-                  <td class="highlight">S0: 23.61x vs Clang, 33.06x vs Rust &bull; S3: 12.09x vs Clang</td>
-                </tr>
-                <tr>
-                  <td><strong>4M f32 Dot</strong> (1T / 4T)</td>
-                  <td class="mono win">46.50 / 40.91 ms</td>
-                  <td class="mono win">50.11 / 43.68 ms</td>
-                  <td class="mono">126.85 / 51.09 ms</td>
-                  <td class="mono">101.63 / 48.31 ms</td>
-                  <td class="highlight">Both Stage 0 &amp; Stage 3 beat Clang &amp; Rust</td>
-                </tr>
-                <tr>
-                  <td><strong>4M Trit Dense</strong> (4T, 100x)</td>
-                  <td class="mono win">7.65 ms</td>
-                  <td class="mono win">10.03 ms</td>
-                  <td class="mono">35.62 ms</td>
-                  <td class="mono">38.62 ms</td>
-                  <td class="highlight">4.65x vs Clang &bull; 5.05x vs Rust</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="filter-bar" role="group" aria-label="Benchmark Category Filter">
+            <button class="filter-btn active" type="button" data-filter="all">All Workloads (19)</button>
+            <button class="filter-btn" type="button" data-filter="simd">AI, OpenMP &amp; Footprints (9)</button>
+            <button class="filter-btn" type="button" data-filter="game">Benchmarks Game &amp; Systems (10)</button>
           </div>
         </div>
 
-        <div class="bench-group" data-category="scalar">
-          <h3 class="sub-heading">2. Scalar, General RAM &amp; Buffered Disk I/O</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Workload</th>
-                  <th>Raam Stage 0</th>
-                  <th>Raam Stage 3</th>
-                  <th>Clang / C11 / Rust / Python</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>50M Euler</strong> (1T / 4T)</td>
-                  <td class="mono win">386.33 / 114.80 ms</td>
-                  <td class="mono">423.06 / 137.01 ms</td>
-                  <td class="mono">Clang: 403.40 / 116.10 ms</td>
-                  <td class="highlight">Stage 0 beats Clang -O3 on both 1T &amp; 4T</td>
-                </tr>
-                <tr>
-                  <td><strong>1M f64 AXPY</strong> (1T / 4T)</td>
-                  <td class="mono win">78.20 / 70.19 ms</td>
-                  <td class="mono">—</td>
-                  <td class="mono">Clang: 90.17 / 74.24 ms &bull; Rust 4T: 70.23 ms</td>
-                  <td class="highlight">Beats Clang -O3; matches Rust 4T</td>
-                </tr>
-                <tr>
-                  <td><strong>QuickSort 500K</strong> (1T / 4T)</td>
-                  <td class="mono win">48.03 ms (1T)</td>
-                  <td class="mono">56.11 ms (1T) / 29.58 ms (4T)</td>
-                  <td class="mono">Rust 1T: 48.76 ms</td>
-                  <td class="highlight">S0 beats Rust; 6.39x faster than Python list.sort()</td>
-                </tr>
-                <tr>
-                  <td><strong>HashMap 250K</strong> (1T)</td>
-                  <td class="mono win">24.22 ms</td>
-                  <td class="mono win">42.20 ms</td>
-                  <td class="mono">Rust std::HashMap: 44.36 ms</td>
-                  <td class="highlight">1.83x faster than Rust std (S0); S3 also beats Rust</td>
-                </tr>
-                <tr>
-                  <td><strong>Buffered Disk 8M</strong> (1T)</td>
-                  <td class="mono win">49.66 ms</td>
-                  <td class="mono win">63.63 ms</td>
-                  <td class="mono">C11: 71.52 ms</td>
-                  <td class="highlight">1.44x (S0) &amp; 1.12x (S3) faster than C11 stdio</td>
-                </tr>
-                <tr>
-                  <td><strong>LZ77 1M</strong> (1T)</td>
-                  <td class="mono">3.13 ms</td>
-                  <td class="mono">6.72 ms</td>
-                  <td class="mono">C11: 1.23 ms &bull; Python C-zlib: ~15.0 ms</td>
-                  <td class="note">4.79x faster than Python C-zlib; C11 scalar loop currently leads</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- Interactive Diagonal Crossing Chart Panel -->
+        <div class="chart-panel" id="bench-chart-panel">
+          <div class="chart-top">
+            <div class="chart-title-wrap">
+              <h3 id="chart-heading">Upward Scaling &amp; Crossover Trajectory (Raam vs Clang &amp; Rust)</h3>
+              <p id="chart-sub">Diagonal upward lines show relative performance index &amp; throughput scaling across increasing workload intensity (hover points for exact metrics).</p>
+            </div>
+            <div class="chart-dataset-tabs" role="tablist" aria-label="Chart Dataset Switcher">
+              <button class="chart-ds-btn active" type="button" data-ds="crossover">Benchmarks Game Crossover</button>
+              <button class="chart-ds-btn" type="button" data-ds="compute">AI &amp; GEMM Scaling</button>
+              <button class="chart-ds-btn" type="button" data-ds="footprint">Compile &amp; Size Efficiency</button>
+            </div>
+          </div>
+
+          <div class="chart-legend" id="chart-legend"></div>
+
+          <div class="svg-stage" id="svg-stage">
+            <svg id="diag-chart-svg" viewBox="0 0 920 370" role="img" aria-label="Diagonal upward performance comparison chart"></svg>
+            <div class="chart-tooltip" id="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <!-- Detailed Tables Container -->
+        <div class="tables-container" id="bench-tables-container">
+          <div class="bench-group" data-category="simd">
+            <h3 class="sub-heading">1. Compute, AI, OpenMP / Persistent-Pool Parity &amp; Footprints (1T &amp; 4T)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Benchmark (Exact Checksum Verified)</th>
+                    <th>Python 3.12.10</th>
+                    <th>C11 (clang -O3 / OMP)</th>
+                    <th>Rust (-O3 / Pool)</th>
+                    <th>Sovereign Raam (S0 / S3)</th>
+                    <th>Highlight (Raam)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>50M Scalar f64 Euler</strong> (1T / 4T)</td>
+                    <td class="mono">10274.1 / 9458.4 ms (est)</td>
+                    <td class="mono">383.22 / 104.22 ms (omp 109.36)</td>
+                    <td class="mono">382.24 / 105.80 ms</td>
+                    <td class="mono win">381.81 / 109.88 ms (S0) &middot; 402.94 / 111.74 ms (S3)</td>
+                    <td class="highlight">Stage 0 1T matches/beats C11 &amp; Rust</td>
+                  </tr>
+                  <tr>
+                    <td><strong>96&times;96&times;96 f32 GEMM</strong> (80 iters, 1T)</td>
+                    <td class="mono">16,650.45 ms (est)</td>
+                    <td class="mono">65.24 ms</td>
+                    <td class="mono">86.78 ms</td>
+                    <td class="mono win">6.28 ms (S0) &middot; 4.95 ms (28.58 GF/s, S3)</td>
+                    <td class="highlight">13.17x vs C11 / 17.52x vs Rust / 3361x vs Py</td>
+                  </tr>
+                  <tr>
+                    <td><strong>256&times;256&times;256 f32 GEMM</strong> (20 iters, 4T)</td>
+                    <td class="mono">—</td>
+                    <td class="mono">281.18 (OMP 275.41 &middot; AVX1 14.51)</td>
+                    <td class="mono">292.01 (Pool 321.81 ms)</td>
+                    <td class="mono win">16.39 ms (S0) &middot; 15.58 ms (43.08 GF/s, S3)</td>
+                    <td class="highlight">17.68x vs OMP C11 / 20.66x vs Rust Pool</td>
+                  </tr>
+                  <tr>
+                    <td><strong>512&times;512&times;512 f32 GEMM</strong> (5 iters, 4T)</td>
+                    <td class="mono">—</td>
+                    <td class="mono">646.12 (OMP 645.16 &middot; AVX1 34.62)</td>
+                    <td class="mono">756.46 (Pool 747.09 ms)</td>
+                    <td class="mono win">35.02 ms (38.33 GF/s, S0) &middot; 36.27 ms (S3)</td>
+                    <td class="highlight">18.42x vs OMP C11 / matches Hand-AVX1 C11 (34.62 ms)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>1M f64 AXPY</strong> (50 iters, 1T / 4T)</td>
+                    <td class="mono">7424.4 ms (est 1T)</td>
+                    <td class="mono">73.33 / 67.86 ms (omp 67.12)</td>
+                    <td class="mono">76.34 / 73.07 ms</td>
+                    <td class="mono win">77.42 / 68.38 ms (S0) &middot; 84.79 / 68.53 ms (S3)</td>
+                    <td class="highlight">Matches C11 &amp; beats Rust on 4T</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4M f32 Dot Product</strong> (20 iters, 1T / 4T)</td>
+                    <td class="mono">11800.8 ms (1T)</td>
+                    <td class="mono">100.79 / 45.25 ms (omp 44.62)</td>
+                    <td class="mono">106.69 / 46.65 ms (pool 42.60)</td>
+                    <td class="mono win">45.12 / 39.01 ms (S0) &middot; 44.15 / 38.65 ms (S3)</td>
+                    <td class="highlight">Both S0 &amp; S3 beat C11 OMP &amp; Rust Pool (1T &amp; 4T)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>1.58-Bit trit Dense</strong> (4M &times; 100, 1T / 4T)</td>
+                    <td class="mono">—</td>
+                    <td class="mono">9.33 / 33.12 ms (omp 6.04)</td>
+                    <td class="mono">8.98 / 38.00 ms (pool 7.80)</td>
+                    <td class="mono win">11.10 / 6.23 ms (S0) &middot; 11.09 / 6.61 ms (S3)</td>
+                    <td class="highlight">Beats Rust Persistent Pool (6.23 vs 7.80 ms)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Compile Speed &amp; PE Footprint</strong> (<code>bench_bg</code>)</td>
+                    <td class="mono">—</td>
+                    <td class="mono">1765.5 ms &middot; 74,752 B</td>
+                    <td class="mono">1919.9 ms &middot; 5,091,264 B</td>
+                    <td class="mono win">210.7 ms &middot; 30,208 B (S0) &middot; 94.5 ms &middot; 29,696 B (S3)</td>
+                    <td class="highlight">Stage 3 compiles 18.7x &lt; Clang &amp; 20.3x &lt; rustc</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Native Binary Footprints</strong> (<code>hello</code> &amp; <code>bench_p7</code>)</td>
+                    <td class="mono">—</td>
+                    <td class="mono">84,480 B (bench_p7)</td>
+                    <td class="mono">5,234,311 B (bench_p7)</td>
+                    <td class="mono win">7,168 B PE &middot; 4,111 B ELF64 &middot; 39,424 B (S0) / 45,056 B (S3)</td>
+                    <td class="highlight">Zero libc/CRT bloat (132.8x smaller than Rust)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bench-group" data-category="game">
+            <h3 class="sub-heading">2. Computer Language Benchmarks Game &amp; Systems (1T vs 1T and 4T vs 4T)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Workload (Phase 7.5 Sequential)</th>
+                    <th>Python 3.12.10</th>
+                    <th>C11 (clang -O3 -fopenmp)</th>
+                    <th>Rust (-O3 native)</th>
+                    <th>Sovereign Raam (S0 / S3)</th>
+                    <th>Verified Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>n-body</strong> (5M, 1T, <code>math::sqrt</code>)</td>
+                    <td class="mono">98,095.4 ms (est)</td>
+                    <td class="mono">935.90 ms</td>
+                    <td class="mono">674.25 ms</td>
+                    <td class="mono win">968.91 ms (S0) &middot; 1191.03 ms (S3)</td>
+                    <td class="highlight">Stage 0 1.04x of Clang -O3 (101x vs Python)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>spectral-norm</strong> (1K, 1T / 4T)</td>
+                    <td class="mono">—</td>
+                    <td class="mono">327.73 / 177.50 ms</td>
+                    <td class="mono">323.22 / 188.21 ms</td>
+                    <td class="mono win">441.66 / 188.27 ms (S0) &middot; 472.46 / 200.36 ms (S3)</td>
+                    <td class="highlight">Stage 0 4T matches Rust -O3 (188.3 vs 188.2 ms)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>fannkuch-redux</strong> (N=10, 1T)</td>
+                    <td class="mono">21,417.9 ms (est)</td>
+                    <td class="mono">312.30 ms</td>
+                    <td class="mono">250.76 ms</td>
+                    <td class="mono win">420.19 ms (S0) &middot; 358.79 ms (S3)</td>
+                    <td class="highlight">Stage 3 (59.7x faster than Python)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>mandelbrot</strong> (1600&times;1600, 1T / 4T)</td>
+                    <td class="mono">—</td>
+                    <td class="mono">288.47 / 135.70 ms</td>
+                    <td class="mono">279.95 / 121.40 ms</td>
+                    <td class="mono win">321.52 / 129.94 ms (S0) &middot; 383.02 / 191.55 ms (S3)</td>
+                    <td class="highlight">Stage 0 4T (129.9 ms) beats OpenMP C11 (135.7 ms)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>binary-trees</strong> (depth=14, 1T)</td>
+                    <td class="mono">997.34 ms</td>
+                    <td class="mono">316.96 ms</td>
+                    <td class="mono">347.21 ms</td>
+                    <td class="mono win">426.51 ms (S0) &middot; 291.55 ms (S3)</td>
+                    <td class="highlight">Stage 3 beats BOTH Clang (1.09x) &amp; Rust (1.19x)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>QuickSort 500K i64</strong> (1T / 4T)</td>
+                    <td class="mono">290.37 (C) / 2732.1 ms (Py)</td>
+                    <td class="mono">41.77 / 18.08 ms</td>
+                    <td class="mono">48.99 / 22.86 ms</td>
+                    <td class="mono win">45.38 / 21.63 ms (S0) &middot; 51.58 / 28.58 ms (S3)</td>
+                    <td class="highlight">Stage 0 beats Rust -O3 (1T &amp; 4T, 126x vs pure Py)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>HashMap 250K Put+Get</strong> (1T)</td>
+                    <td class="mono">263.91 ms (dict)</td>
+                    <td class="mono">17.02 ms (inline open)</td>
+                    <td class="mono">40.21 ms (std) &middot; 17.19 ms (open)</td>
+                    <td class="mono win">19.55 ms (S0) &middot; 33.70 ms (S3)</td>
+                    <td class="highlight">Stage 0 2.06x vs Rust std::HashMap (13.5x vs Py)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>JSON/Text Scan 8 MiB</strong> (1T / 4T)</td>
+                    <td class="mono">695.81 ms (1T)</td>
+                    <td class="mono">9.45 / 4.13 ms</td>
+                    <td class="mono">9.03 / 6.26 ms</td>
+                    <td class="mono win">14.84 / 5.00 ms (S0) &middot; 19.47 / 7.69 ms (S3)</td>
+                    <td class="highlight">Stage 0 4T (5.00 ms) beats Rust 4T (6.26 ms)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LZ77 1 MiB Roundtrip</strong> (31,500 B parity)</td>
+                    <td class="mono">10.65 ms (C zlib)</td>
+                    <td class="mono">1.25 ms</td>
+                    <td class="mono">2.18 ms</td>
+                    <td class="mono win">2.23 ms (S0) &middot; 4.04 ms (S3)</td>
+                    <td class="highlight">Stage 0 matches Rust (2.23 vs 2.18 ms) &amp; 4.78x vs Py</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Disk Buffered 8 MiB</strong> (500K &times; 16B, 1T)</td>
+                    <td class="mono">289.19 ms (64 KiB)</td>
+                    <td class="mono">74.23 ms (FILE*)</td>
+                    <td class="mono">36.90 ms (BufWriter)</td>
+                    <td class="mono win">41.95 ms (S0) &middot; 53.98 ms (S3)</td>
+                    <td class="highlight">Both S0 (1.77x) &amp; S3 (1.38x) beat C11 stdio</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -1130,16 +1531,16 @@
         <div class="eyebrow">Lāghava in Machine Code</div>
         <h2>Executable Binary Footprint</h2>
         <p class="section-desc">
-          Zero runtime bloat—built for embedded hardware, OS kernels, high-density microservices, and instant cold-start deployments.
+          Zero libc or CRT bloat—engineered for freestanding kernels, embedded edge hardware, high-density services, and instant cold-start deployments.
         </p>
 
         <div class="bars-card">
-          <div class="bars-title">Full 13-Benchmark Suite Binary Size Comparison (Lower = Better)</div>
+          <div class="bars-title">Full Phase 7.5 Benchmark Suite Binary Size Comparison (<code>bench_p7</code>, Lower = Better)</div>
 
           <div class="bar-row">
             <div class="bar-meta">
-              <span><strong>Raam Stage 0</strong> (Standalone Native)</span>
-              <span class="win">38,912 Bytes (38.0 KB) — 134.5x Smaller</span>
+              <span><strong>Raam Stage 0</strong> (Standalone Native PE)</span>
+              <span class="win">39,424 Bytes (38.5 KB) — 132.8x Smaller than Rust</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill bar-raam" style="width: 1.2%;"></div>
@@ -1148,8 +1549,8 @@
 
           <div class="bar-row">
             <div class="bar-meta">
-              <span><strong>Raam Stage 3</strong> (Self-Hosted Native)</span>
-              <span class="win">43,520 Bytes (42.5 KB) — 120.3x Smaller</span>
+              <span><strong>Raam Stage 3</strong> (Self-Hosted Native PE)</span>
+              <span class="win">45,056 Bytes (44.0 KB) — 116.2x Smaller than Rust</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill bar-raam" style="width: 1.5%;"></div>
@@ -1158,7 +1559,7 @@
 
           <div class="bar-row">
             <div class="bar-meta">
-              <span><strong>Clang 23.1.7</strong> (-O3 Stripped)</span>
+              <span><strong>Clang</strong> (<code>-O3</code> Native)</span>
               <span>84,480 Bytes (82.5 KB)</span>
             </div>
             <div class="bar-track">
@@ -1168,8 +1569,8 @@
 
           <div class="bar-row">
             <div class="bar-meta">
-              <span><strong>Rust 1.100.1</strong> (opt-level=3 Stripped)</span>
-              <span>5,234,299 Bytes (4.99 MB)</span>
+              <span><strong>Rust</strong> (<code>-O3</code> Native)</span>
+              <span>5,234,311 Bytes (4.99 MB)</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill bar-rust" style="width: 100%;"></div>
@@ -1184,8 +1585,8 @@
                 <th>Target Binary</th>
                 <th>Raam Stage 0</th>
                 <th>Raam Stage 3</th>
-                <th>Clang (Stripped)</th>
-                <th>Rust (Stripped)</th>
+                <th>Clang (-O3)</th>
+                <th>Rust (-O3)</th>
                 <th>Footprint Advantage</th>
               </tr>
             </thead>
@@ -1207,15 +1608,83 @@
                 <td class="highlight">Fits inside a single 4 KB memory page + 15 B</td>
               </tr>
               <tr>
-                <td><strong>Full 13-Benchmark Suite</strong></td>
-                <td class="mono win">38,912 B</td>
-                <td class="mono win">43,520 B</td>
+                <td><strong>Benchmarks Game Suite (<code>bench_bg</code>)</strong></td>
+                <td class="mono win">30,208 B</td>
+                <td class="mono win">29,696 B</td>
+                <td class="mono">74,752 B</td>
+                <td class="mono">5,091,264 B</td>
+                <td class="highlight">171.4x smaller than Rust &bull; 2.52x smaller than Clang</td>
+              </tr>
+              <tr>
+                <td><strong>Full Phase 7.5 Suite (<code>bench_p7</code>)</strong></td>
+                <td class="mono win">39,424 B</td>
+                <td class="mono win">45,056 B</td>
                 <td class="mono">84,480 B</td>
-                <td class="mono">5,234,299 B</td>
-                <td class="highlight">134.5x smaller than Rust &bull; 2.17x smaller than Clang</td>
+                <td class="mono">5,234,311 B</td>
+                <td class="highlight">132.8x smaller than Rust &bull; 2.14x smaller than Clang</td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Master Plan / Roadmap -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="eyebrow">Execution Architecture</div>
+        <h2>Engineering Master Plan (Phase 7.5 &rarr; 10)</h2>
+        <p class="section-desc">
+          A disciplined, bottom-up engineering trajectory—from self-hosted compiler parity and compile-time formal proofs to GPU/Siya UI, 50B+ SSD-streamed AI, and the freestanding Hanuman exokernel OS.
+        </p>
+
+        <div class="roadmap-grid">
+          <div class="phase-card complete">
+            <div class="phase-header">
+              <span class="phase-id">PHASE 7.5 (M7.5.1–M7.5.5)</span>
+              <span class="status-badge status-complete">COMPLETE (116/116)</span>
+            </div>
+            <h3>Language Stabilization, DX &amp; Global Benchmarks</h3>
+            <p>
+              Dual License (<code>AGPL-3.0</code> + <code>Apache-2.0</code> stdlib) + repo/CI hygiene; colorful multi-span causal compiler errors (<code>compiler/</code> &amp; <code>selfhost/</code> parity); <code>--debug</code> panic traces (<code>exit 101</code>); zero-npm VS Code extension + LSP (semantic tokens, inlay hints, formatting, multi-file def/refs/rename); <code>dyn Trait</code>/<code>Box&lt;dyn Trait&gt;</code>, <code>FnMut</code>, <code>std::str/json/time/math::sqrt</code>, self-hosted <code>fmt/test/check/audit/pkg/lsp</code>, and verified Benchmarks Game + OpenMP + Hand-AVX1 + Stage 0/Stage 3 parity.
+            </p>
+          </div>
+
+          <div class="phase-card active-next">
+            <div class="phase-header">
+              <span class="phase-id">PHASE 7.8 (M7.8.1–M7.8.4)</span>
+              <span class="status-badge status-active">NEXT ACTIVE</span>
+            </div>
+            <h3>Auto-SIMD/BCE Parity, F5 Debugger &amp; Nyāya Prover</h3>
+            <p>
+              Feature-named tests, examples &amp; benchmarks; SSA Auto-Vectorization (AVX/SSE/byte-scan), scalar array promotion, aggressive <code>0..N</code> Bounds Check Elimination (BCE) &amp; <code>par::scope</code> persistent pool (matching/beating Clang &amp; Rust without disabling safety); <code>.pdb</code>/<code>DWARF</code>/<code>ramc debug</code> (DAP) F5 breakpoints &amp; live watches; and compile-time Pāṇini Nyāya overflow/contract proofs + Anuvṛtti scoping.
+            </p>
+          </div>
+
+          <div class="phase-card planned">
+            <div class="phase-header">
+              <span class="phase-id">PHASE 8A – 8C</span>
+              <span class="status-badge status-planned">PLANNED TRACK</span>
+            </div>
+            <h3>Staged Ecosystem, GPU &amp; Siya UI Track</h3>
+            <p>
+              <strong>8A:</strong> Production <code>std::math/df/http/robotics</code>, async <code>IOCP/io_uring</code>, audited TLS 1.3 + X25519/Ed25519/ML-KEM/ML-DSA + Spectre barriers, self-hosted ARM64 (NEON/SVE2) + PAC/BTI.<br />
+              <strong>8B:</strong> SPIR-V/Vulkan/PTX GPU (<code>on gpu</code>) + <strong>Siya UI</strong> (Frame Arena SDF + Devanagari/HarfBuzz).<br />
+              <strong>8C:</strong> <code>raam::llm</code> SSD-streamed 7B–50B+ AI, <code>--target android-apk</code>, Mach-O, VS Code <code>.vsix</code>.
+            </p>
+          </div>
+
+          <div class="phase-card horizon">
+            <div class="phase-header">
+              <span class="phase-id">PHASE 9 – 10</span>
+              <span class="status-badge status-horizon">2050+ HORIZON</span>
+            </div>
+            <h3>Hanuman OS, Prāṇa &amp; Formal Verification</h3>
+            <p>
+              <strong>Phase 9:</strong> UEFI/Multiboot2 exokernel (<code>&lt; 1 MB</code>), 4-level VMM + IOMMU, SMP + <code>deadline(dt)</code>, NVMe zero-copy DMA, Prāṇa Stasis freeze/resume, hosted Siya compositor + Linux/Win32/Android shims.<br />
+              <strong>Phase 10:</strong> RISC-V RVV, NPU <code>trit/fp8</code> systolic targets, formal SMT equivalence proofs, fault-tolerant QPU orchestration.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1266,26 +1735,26 @@
     <div>&copy; 2026 <strong>Uttam Gupta</strong>. All rights reserved. Official domain: <strong>raam-lang.com</strong></div>
     <div class="footer-pill">
       <span class="pulse-dot"></span>
-      <span>Public Compiler &amp; SDK Release: Coming Soon</span>
+      <span>Phase 7.5 Verified (116/116) &bull; Phase 7.8 Active</span>
     </div>
   </footer>
 
   <script>
     (function () {
-      /* Interactive Code Examples Data */
+      /* 1. Interactive Code Examples Data */
       var snippets = {
         ai: {
           filename: "gemm_kernel.raam",
           title: "Native SIMD & Tensor Throughput",
-          desc: "Write dense f32 and ternary (trit) matrix kernels directly in Raam without external C/BLAS wrappers or Python FFI bottlenecks.",
+          desc: "Write dense f32 and 1.58-bit ternary (trit) matrix kernels directly in Raam without external C/BLAS wrappers or Python FFI bottlenecks.",
           bullets: [
-            "Direct x86-64 vector register scheduling and cache tiling",
-            "Deterministic checksum verification across 1T and 4T execution",
-            "Outperforms Clang -O3 by 23.61x and Rust by 33.06x on GEMM-512"
+            "KC=64 L1d cache tiling & direct x86-64 vector register scheduling",
+            "Matches Hand-AVX1 C11 (35.02 ms vs 34.62 ms) with full ud2 bounds safety",
+            "Stage 3 hits 43.08 GFLOP/s on GEMM-256 (4T) — 20.66x faster than Rust Pool"
           ],
-          metric: "Verified Peak: 37.78 GFLOP/s (GEMM-512 4T)",
-          raw: `// Dense f32 matrix kernel compiled natively by ramc\nfn matmul_tile(a: &[f32], b: &[f32], c: &mut [f32], n: usize) {\n    for i in 0..n {\n        for k in 0..n {\n            let aik = a[i * n + k];\n            // Compiler schedules contiguous SIMD vector lanes\n            for j in 0..n {\n                c[i * n + j] += aik * b[k * n + j];\n            }\n        }\n    }\n}`,
-          html: `<span class="cm">// Dense f32 matrix kernel compiled natively by ramc</span>\n<span class="kw">fn</span> <span class="fn">matmul_tile</span>(a: &amp;[<span class="ty">f32</span>], b: &amp;[<span class="ty">f32</span>], c: &amp;<span class="kw">mut</span> [<span class="ty">f32</span>], n: <span class="ty">usize</span>) {\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span>..n {\n        <span class="kw">for</span> k <span class="kw">in</span> <span class="num">0</span>..n {\n            <span class="kw">let</span> aik = a[i * n + k];\n            <span class="cm">// Compiler schedules contiguous SIMD vector lanes</span>\n            <span class="kw">for</span> j <span class="kw">in</span> <span class="num">0</span>..n {\n                c[i * n + j] += aik * b[k * n + j];\n            }\n        }\n    }\n}`
+          metric: "Verified Peak: 43.08 GFLOP/s (GEMM-256 4T, Stage 3)",
+          raw: `// Dense f32 matrix kernel compiled natively by ramc (KC=64 L1d tiled)\nfn matmul_tile(a: &[f32], b: &[f32], c: &mut [f32], n: usize) {\n    for i in 0..n {\n        for k in 0..n {\n            let aik = a[i * n + k];\n            // Compiler schedules contiguous SIMD vector lanes\n            for j in 0..n {\n                c[i * n + j] += aik * b[k * n + j];\n            }\n        }\n    }\n}`,
+          html: `<span class="cm">// Dense f32 matrix kernel compiled natively by ramc (KC=64 L1d tiled)</span>\n<span class="kw">fn</span> <span class="fn">matmul_tile</span>(a: &amp;[<span class="ty">f32</span>], b: &amp;[<span class="ty">f32</span>], c: &amp;<span class="kw">mut</span> [<span class="ty">f32</span>], n: <span class="ty">usize</span>) {\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span>..n {\n        <span class="kw">for</span> k <span class="kw">in</span> <span class="num">0</span>..n {\n            <span class="kw">let</span> aik = a[i * n + k];\n            <span class="cm">// Compiler schedules contiguous SIMD vector lanes</span>\n            <span class="kw">for</span> j <span class="kw">in</span> <span class="num">0</span>..n {\n                c[i * n + j] += aik * b[k * n + j];\n            }\n        }\n    }\n}`
         },
         memory: {
           filename: "karaka_arena.raam",
@@ -1293,20 +1762,20 @@
           desc: "Resource roles and scoped arena lifetimes are verified at compile time—giving you predictable latency without garbage collection or reference-counting overhead.",
           bullets: [
             "Zero GC pauses and zero runtime reference-count atomics",
-            "O(1) bulk arena reclamation at deterministic scope boundaries",
+            "Stage 3 beats both Clang (1.09x) & Rust (1.19x) on binary-trees",
             "Compile-time role tracking prevents use-after-free bugs"
           ],
-          metric: "Runtime Memory Overhead: 0 Bytes",
+          metric: "binary-trees (depth=14): 291.55 ms (Stage 3 #1 Overall)",
           raw: `// Deterministic scoped arena with compile-time Kāraka role tracking\nfn process_batch(records: &[Record]) -> u64 {\n    region scratch = Arena::with_capacity(64 * 1024);\n    let mut index = HashMap::in(&scratch, 250_000);\n\n    for rec in records {\n        index.insert(rec.id, rec.weight);\n    }\n\n    return index.checksum(); // scratch reclaimed in O(1) on exit\n}`,
           html: `<span class="cm">// Deterministic scoped arena with compile-time Kāraka role tracking</span>\n<span class="kw">fn</span> <span class="fn">process_batch</span>(records: &amp;[<span class="ty">Record</span>]) -> <span class="ty">u64</span> {\n    <span class="kw">region</span> scratch = <span class="ty">Arena</span>::<span class="fn">with_capacity</span>(<span class="num">64</span> * <span class="num">1024</span>);\n    <span class="kw">let mut</span> index = <span class="ty">HashMap</span>::<span class="fn">in</span>(&amp;scratch, <span class="num">250_000</span>);\n\n    <span class="kw">for</span> rec <span class="kw">in</span> records {\n        index.<span class="fn">insert</span>(rec.id, rec.weight);\n    }\n\n    <span class="kw">return</span> index.<span class="fn">checksum</span>(); <span class="cm">// scratch reclaimed in O(1) on exit</span>\n}`
         },
         ui: {
           filename: "siya_view.raam",
-          title: "Siya UI — Zero-Allocation Frame Rendering",
+          title: "Siya UI — Frame Arena SDF & Native Rendering",
           desc: "Build responsive, hardware-accelerated native user interfaces where every frame renders inside a deterministic arena with zero heap fragmentation.",
           bullets: [
             "Zero frame drops from background garbage collection",
-            "Direct native surface composition without heavy browser engines",
+            "Frame Arena SDF + Devanagari/HarfBuzz shaping (Phase 8B)",
             "Sub-millisecond layout and render command generation"
           ],
           metric: "Target Frame Budget: < 1.0 ms (120+ FPS Ready)",
@@ -1316,10 +1785,10 @@
         os: {
           filename: "hanuman_boot.raam",
           title: "Hanuman OS & Freestanding Bare-Metal",
-          desc: "Compile freestanding kernels, hypervisors, and device drivers directly to raw ELF64 or PE32+ binaries with zero standard-library bloat.",
+          desc: "Compile freestanding exokernels, hypervisors, and device drivers directly to raw ELF64 or PE32+ binaries with zero standard-library bloat.",
           bullets: [
-            "No libc, no LLVM runtime, and no hidden startup allocations",
-            "Direct volatile MMIO register access and inline hardware control",
+            "UEFI/Multiboot2 exokernel (< 1 MB) + NVMe zero-copy DMA (Phase 9)",
+            "Direct volatile MMIO register access & Prāṇa Stasis freeze/resume",
             "Standalone Linux ELF64 executables start at just 4,111 bytes"
           ],
           metric: "Minimal ELF64 Footprint: 4,111 Bytes",
@@ -1368,7 +1837,6 @@
         });
       }
 
-      /* Safe Fallback Copy (Works in Sandboxed Iframes & Browsers) */
       copyBtn.addEventListener("click", function () {
         var text = snippets[currentKey].raw;
         var temp = document.createElement("textarea");
@@ -1391,7 +1859,312 @@
 
       renderTab("ai");
 
-      /* Benchmark Category Filter */
+      /* 2. Interactive Diagonal Upward Crossing Chart Mode */
+      var chartDatasets = {
+        crossover: {
+          heading: "Benchmarks Game & Systems Crossover Trajectory (Relative Speedup vs Python)",
+          sub: "Watch Raam's line climb diagonally upward and cross above Clang -O3 and Rust -O3 across parallel & memory workloads (hover any point).",
+          yLabel: "Speedup Multiplier vs Python (Higher = Faster)",
+          maxY: 160,
+          yTicks: [0, 40, 80, 120, 160],
+          labels: ["n-body 1T", "QuickSort 1T", "HashMap 250K", "JSON Scan 4T", "binary-trees", "QuickSort 4T"],
+          series: [
+            {
+              name: "Sovereign Raam (Best S0/S3)",
+              color: "#10b981",
+              width: 3.5,
+              values: [101.2, 60.2, 13.5, 139.2, 3.42, 126.3],
+              notes: [
+                "968.91 ms (S0) — 101.2x vs Py",
+                "45.38 ms (S0) — Beats Rust 48.99 ms",
+                "19.55 ms (S0) — 2.06x vs Rust std",
+                "5.00 ms (S0 4T) — Beats Rust 6.26 ms",
+                "291.55 ms (S3) — Beats Clang & Rust!",
+                "21.63 ms (S0 4T) — 126.3x vs Py"
+              ]
+            },
+            {
+              name: "Clang 23.1.7 (-O3 -fopenmp)",
+              color: "#38bdf8",
+              width: 2.5,
+              values: [104.8, 65.4, 15.5, 168.5, 3.15, 151.1],
+              notes: [
+                "935.90 ms — 104.8x vs Py",
+                "41.77 ms — 65.4x vs Py",
+                "17.02 ms (inline open)",
+                "4.13 ms (4T)",
+                "316.96 ms (Slower than Raam S3)",
+                "18.08 ms (4T)"
+              ]
+            },
+            {
+              name: "Rust (-O3 Native)",
+              color: "#f97316",
+              width: 2.5,
+              values: [145.5, 55.8, 6.56, 111.1, 2.87, 119.5],
+              notes: [
+                "674.25 ms — 145.5x vs Py",
+                "48.99 ms (Slower than Raam S0)",
+                "40.21 ms std (2.06x slower than Raam)",
+                "6.26 ms 4T (Slower than Raam S0)",
+                "347.21 ms (Slower than Raam S3)",
+                "22.86 ms 4T (Slower than Raam S0)"
+              ]
+            }
+          ]
+        },
+        compute: {
+          heading: "AI & SIMD Compute Scaling Trajectory (Speedup Over C11 / Rust Baselines)",
+          sub: "Diagonal upward lines illustrate Raam's expanding performance lead as matrix & tensor parallelism scales from 1T to 4T.",
+          yLabel: "Speedup vs Rust Baseline (Higher = Faster)",
+          maxY: 22,
+          yTicks: [0, 5, 10, 15, 22],
+          labels: ["50M Euler 4T", "4M Dot 1T", "Trit 4M 4T", "GEMM-96 1T", "GEMM-256 4T", "GEMM-512 4T"],
+          series: [
+            {
+              name: "Sovereign Raam (Stage 3 / S0)",
+              color: "#10b981",
+              width: 3.5,
+              values: [0.96, 2.42, 6.10, 17.52, 20.66, 21.60],
+              notes: [
+                "109.88 ms (S0) — Parity with C11/Rust",
+                "44.15 ms (S3) vs Rust 106.69 ms (2.42x)",
+                "6.23 ms (S0) vs Rust Pool 38.00 ms (6.10x)",
+                "4.95 ms (28.58 GF/s S3) vs Rust 86.78 ms",
+                "15.58 ms (43.08 GF/s S3) vs Pool 321.81 ms",
+                "35.02 ms (38.33 GF/s S0) vs Rust 756.46 ms"
+              ]
+            },
+            {
+              name: "Clang C11 (-O3 / OpenMP)",
+              color: "#38bdf8",
+              width: 2.5,
+              values: [1.02, 1.06, 1.15, 1.33, 1.17, 1.17],
+              notes: [
+                "104.22 ms (1.02x vs Rust)",
+                "100.79 ms (1.06x vs Rust)",
+                "33.12 ms (1.15x vs Rust)",
+                "65.24 ms (1.33x vs Rust)",
+                "275.41 ms OMP (1.17x vs Rust Pool)",
+                "645.16 ms OMP (1.17x vs Rust)"
+              ]
+            },
+            {
+              name: "Rust (-O3 / Pool Baseline = 1.0x)",
+              color: "#64748b",
+              width: 2.2,
+              values: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+              notes: [
+                "105.80 ms (Baseline 1.0x)",
+                "106.69 ms (Baseline 1.0x)",
+                "38.00 ms (Baseline 1.0x)",
+                "86.78 ms (Baseline 1.0x)",
+                "321.81 ms Pool (Baseline 1.0x)",
+                "756.46 ms (Baseline 1.0x)"
+              ]
+            }
+          ]
+        },
+        footprint: {
+          heading: "Compiler Speed & Binary Compactness Multiplier (Raam Advantage)",
+          sub: "Upward diagonal efficiency curve comparing Raam Stage 3 against Clang and Rust across compile latency and executable size.",
+          yLabel: "Efficiency Multiplier vs Rust (Higher = Better)",
+          maxY: 180,
+          yTicks: [0, 45, 90, 135, 180],
+          labels: ["Compile vs Clang", "Compile vs Rust", "Hello PE Size", "bench_p7 Size", "bench_bg Size"],
+          series: [
+            {
+              name: "Sovereign Raam Advantage",
+              color: "#eab308",
+              width: 3.5,
+              values: [18.7, 20.3, 121.7, 132.8, 171.4],
+              notes: [
+                "94.5 ms (S3) vs Clang 1,765.5 ms (18.7x faster)",
+                "94.5 ms (S3) vs rustc 1,919.9 ms (20.3x faster)",
+                "7,168 B vs Rust 872,448 B (121.7x smaller)",
+                "39,424 B (S0) vs Rust 5,234,311 B (132.8x smaller)",
+                "29,696 B (S3) vs Rust 5,091,264 B (171.4x smaller)"
+              ]
+            },
+            {
+              name: "Clang (-O3) vs Rust",
+              color: "#38bdf8",
+              width: 2.5,
+              values: [1.0, 1.09, 94.7, 62.0, 68.1],
+              notes: [
+                "1,765.5 ms (Clang reference = 1.0x)",
+                "1,765.5 ms vs rustc 1,919.9 ms (1.09x)",
+                "9,216 B vs Rust 872,448 B (94.7x smaller)",
+                "84,480 B vs Rust 5,234,311 B (62.0x smaller)",
+                "74,752 B vs Rust 5,091,264 B (68.1x smaller)"
+              ]
+            }
+          ]
+        }
+      };
+
+      var svgEl = document.getElementById("diag-chart-svg");
+      var legendEl = document.getElementById("chart-legend");
+      var chartHeading = document.getElementById("chart-heading");
+      var chartSub = document.getElementById("chart-sub");
+      var tooltipEl = document.getElementById("chart-tooltip");
+      var stageEl = document.getElementById("svg-stage");
+
+      function renderDiagonalChart(dsKey) {
+        var ds = chartDatasets[dsKey];
+        if (!ds) return;
+
+        chartHeading.textContent = ds.heading;
+        chartSub.textContent = ds.sub;
+
+        /* Render Legend */
+        legendEl.innerHTML = "";
+        for (var s = 0; s < ds.series.length; s++) {
+          var item = document.createElement("div");
+          item.className = "legend-item";
+          item.innerHTML = '<span class="legend-swatch" style="background:' + ds.series[s].color + '"></span><span>' + ds.series[s].name + '</span>';
+          legendEl.appendChild(item);
+        }
+
+        var W = 920, H = 370;
+        var padL = 68, padR = 36, padT = 28, padB = 54;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var count = ds.labels.length;
+
+        var svgParts = [];
+        svgParts.push('<defs>');
+        svgParts.push('<linearGradient id="raamAreaGrad" x1="0" y1="1" x2="1" y2="0">');
+        svgParts.push('<stop offset="0%" stop-color="#10b981" stop-opacity="0.04"/>');
+        svgParts.push('<stop offset="100%" stop-color="#10b981" stop-opacity="0.22"/>');
+        svgParts.push('</linearGradient>');
+        svgParts.push('</defs>');
+
+        /* Horizontal Gridlines + Y-Axis Labels */
+        for (var t = 0; t < ds.yTicks.length; t++) {
+          var val = ds.yTicks[t];
+          var yPos = padT + plotH - (val / ds.maxY) * plotH;
+          svgParts.push('<line x1="' + padL + '" y1="' + yPos.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yPos.toFixed(1) + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>');
+          svgParts.push('<text x="' + (padL - 10) + '" y="' + (yPos + 4).toFixed(1) + '" fill="#64748b" font-family="monospace" font-size="11" text-anchor="end">' + val + 'x</text>');
+        }
+
+        /* Vertical Guide Lines + X-Axis Labels */
+        for (var x = 0; x < count; x++) {
+          var xPos = padL + (x / (count - 1)) * plotW;
+          svgParts.push('<line x1="' + xPos.toFixed(1) + '" y1="' + padT + '" x2="' + xPos.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#161d29" stroke-width="1"/>');
+          svgParts.push('<text x="' + xPos.toFixed(1) + '" y="' + (H - 18) + '" fill="#94a3b8" font-family="monospace" font-size="11.5" font-weight="600" text-anchor="middle">' + ds.labels[x] + '</text>');
+        }
+
+        /* Subtle Diagonal Reference Guide */
+        svgParts.push('<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + padT + '" stroke="rgba(234,179,8,0.14)" stroke-width="1.2" stroke-dasharray="6 6"/>');
+
+        /* Draw Series Lines (Back to Front so Raam is on top) */
+        for (var si = ds.series.length - 1; si >= 0; si--) {
+          var ser = ds.series[si];
+          var pts = [];
+          for (var pi = 0; pi < count; pi++) {
+            var px = padL + (pi / (count - 1)) * plotW;
+            var clamped = Math.min(ser.values[pi], ds.maxY);
+            var py = padT + plotH - (clamped / ds.maxY) * plotH;
+            pts.push({ x: px, y: py, val: ser.values[pi], note: ser.notes[pi], label: ds.labels[pi] });
+          }
+
+          var pathD = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+          for (var k = 1; k < pts.length; k++) {
+            pathD += " L " + pts[k].x.toFixed(1) + " " + pts[k].y.toFixed(1);
+          }
+
+          /* Area fill under primary series (si === 0) */
+          if (si === 0) {
+            var areaD = pathD + " L " + pts[pts.length - 1].x.toFixed(1) + " " + (padT + plotH) + " L " + pts[0].x.toFixed(1) + " " + (padT + plotH) + " Z";
+            svgParts.push('<path d="' + areaD + '" fill="url(#raamAreaGrad)"/>');
+          }
+
+          svgParts.push('<path class="chart-line-anim" d="' + pathD + '" fill="none" stroke="' + ser.color + '" stroke-width="' + ser.width + '" stroke-linecap="round" stroke-linejoin="round"/>');
+
+          /* Interactive Data Nodes */
+          for (var n = 0; n < pts.length; n++) {
+            var pt = pts[n];
+            var r = si === 0 ? 5.5 : 4.2;
+            svgParts.push(
+              '<circle class="chart-node" cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + r + '" fill="#090c10" stroke="' + ser.color + '" stroke-width="2.5" ' +
+              'data-series="' + ser.name + '" data-color="' + ser.color + '" data-label="' + pt.label + '" data-note="' + pt.note + '" style="cursor:pointer;"/>'
+            );
+          }
+        }
+
+        svgEl.innerHTML = svgParts.join("");
+
+        /* Attach Hover Listeners to Nodes */
+        var nodes = svgEl.querySelectorAll(".chart-node");
+        for (var nd = 0; nd < nodes.length; nd++) {
+          nodes[nd].addEventListener("mouseenter", function (e) {
+            var sName = this.getAttribute("data-series");
+            var sColor = this.getAttribute("data-color");
+            var wLabel = this.getAttribute("data-label");
+            var wNote = this.getAttribute("data-note");
+            tooltipEl.innerHTML =
+              '<div style="color:' + sColor + ';font-weight:700;margin-bottom:3px;">' + sName + '</div>' +
+              '<div style="color:#f1f5f9;font-weight:700;">' + wLabel + '</div>' +
+              '<div style="color:#94a3b8;margin-top:3px;">' + wNote + '</div>';
+            tooltipEl.classList.add("visible");
+          });
+
+          nodes[nd].addEventListener("mousemove", function (e) {
+            var rect = stageEl.getBoundingClientRect();
+            var left = e.clientX - rect.left + 14;
+            var top = e.clientY - rect.top - 16;
+            if (left + 230 > rect.width) {
+              left = e.clientX - rect.left - 235;
+            }
+            if (top < 8) top = 8;
+            tooltipEl.style.left = left + "px";
+            tooltipEl.style.top = top + "px";
+          });
+
+          nodes[nd].addEventListener("mouseleave", function () {
+            tooltipEl.classList.remove("visible");
+          });
+        }
+      }
+
+      var dsBtns = document.querySelectorAll(".chart-ds-btn");
+      for (var d = 0; d < dsBtns.length; d++) {
+        dsBtns[d].addEventListener("click", function () {
+          for (var x = 0; x < dsBtns.length; x++) {
+            dsBtns[x].classList.toggle("active", dsBtns[x] === this);
+          }
+          renderDiagonalChart(this.getAttribute("data-ds"));
+        });
+      }
+
+      renderDiagonalChart("crossover");
+
+      /* 3. View Mode Switcher (Chart + Tables / Chart Only / Table Only) */
+      var viewBtns = document.querySelectorAll(".view-btn");
+      var chartPanel = document.getElementById("bench-chart-panel");
+      var tablesContainer = document.getElementById("bench-tables-container");
+
+      for (var v = 0; v < viewBtns.length; v++) {
+        viewBtns[v].addEventListener("click", function () {
+          var mode = this.getAttribute("data-view");
+          for (var k = 0; k < viewBtns.length; k++) {
+            viewBtns[k].classList.toggle("active", viewBtns[k] === this);
+          }
+          if (mode === "chart") {
+            chartPanel.classList.remove("hidden");
+            tablesContainer.classList.add("hidden");
+          } else if (mode === "table") {
+            chartPanel.classList.add("hidden");
+            tablesContainer.classList.remove("hidden");
+          } else {
+            chartPanel.classList.remove("hidden");
+            tablesContainer.classList.remove("hidden");
+          }
+        });
+      }
+
+      /* 4. Benchmark Category Filter */
       var filterBtns = document.querySelectorAll(".filter-btn");
       var benchGroups = document.querySelectorAll(".bench-group");
 
@@ -1412,7 +2185,7 @@
         });
       }
 
-      /* Interactive License Role Switcher */
+      /* 5. Interactive License Role Switcher */
       var licBtns = document.querySelectorAll(".lic-toggle-btn");
       var spotlight = document.getElementById("license-spotlight");
       var spotTitle = document.getElementById("lic-spot-title");
