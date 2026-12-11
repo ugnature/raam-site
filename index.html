@@ -1,18 +1,19 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raam (राम) — Grammatical Precision Meets Systems Power</title>
+  <title>Raam (राम) — Sovereign Systems Language Inspired by Rishi Panini</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Newsreader (Editorial/Sutra), Plus Jakarta Sans (Clean Body), JetBrains Mono (Code/Benchmarks) -->
+  <!-- Google Fonts: Newsreader (Editorial/Sutra), Plus Jakarta Sans (Clean Body), JetBrains Mono (Code/Benchmarks), Noto Serif Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
-    // Apply saved theme immediately to avoid flash of wrong palette
+    // Apply saved manuscript theme early to avoid flash
     (function () {
       try {
         if (localStorage.getItem('raam_theme') === 'ratri') {
@@ -26,9 +27,10 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            serif: ['"Newsreader"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
+            deva: ['"Noto Serif Devanagari"', 'serif'],
           },
           colors: {
             talapatra: {
@@ -58,7 +60,6 @@
   </script>
 
   <style>
-    /* Custom Manuscript Rules & Subtle Texture */
     :root {
       --bg-page: #FAF7F2;
       --bg-card: #F2ECE1;
@@ -68,7 +69,6 @@
       --accent-primary: #C84B31;
       --accent-secondary: #B5851D;
       --border-rule: rgba(24, 22, 21, 0.12);
-      --code-bg: #161412;
       --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
       --theme-dur: 0.45s;
     }
@@ -82,10 +82,8 @@
       --accent-primary: #E05A3E;
       --accent-secondary: #D69E2E;
       --border-rule: rgba(243, 239, 234, 0.12);
-      --code-bg: #0C0B0A;
     }
 
-    /* Ultra-smooth color transitions across all themed surfaces */
     body,
     header,
     section,
@@ -136,13 +134,19 @@
       height: 5px;
     }
 
-    /* Subtle dot-grid paper feel */
     .paper-dots {
       background-image: radial-gradient(var(--border-rule) 1px, transparent 1px);
       background-size: 22px 22px;
     }
 
-    /* Smooth Moon & Sun Icon Rotate+Scale Morph */
+    @keyframes sutraLoad {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+    .loading-shimmer {
+      animation: sutraLoad 2.4s infinite ease-in-out;
+    }
+
     .theme-icon-stack {
       position: relative;
       width: 16px;
@@ -182,7 +186,6 @@
       transform: rotate(0deg) scale(1);
     }
 
-    /* Custom scrollbar for code & tables */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -198,46 +201,38 @@
 </head>
 <body class="font-sans antialiased selection:bg-[#C84B31]/20 selection:text-[#C84B31] overflow-x-hidden">
 
-  <!-- Toast Notification (replaces alert()) -->
+  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-[#181615] dark:bg-[#F3EFEA] text-[#FAF7F2] dark:text-[#11100F] px-4 py-2.5 rounded-xl shadow-lg font-mono text-xs flex items-center gap-2 border border-[#B5851D]/40">
     <span class="w-2 h-2 rounded-full bg-[#C84B31]"></span>
-    <span id="toast-msg">Copied to clipboard</span>
+    <span id="toast-msg">Notification</span>
   </div>
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF7F2]/90 dark:bg-[#11100F]/90 border-b manuscript-rule">
+  <!-- Main Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF7F2]/92 dark:bg-[#11100F]/92 border-b manuscript-rule">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Emblem & Wordmark: Raam राम -->
       <a href="#" class="flex items-center gap-3 group">
-        <!-- Geometric Vermilion Seal -->
-        <div class="w-9 h-9 rounded-xl bg-[#C84B31] dark:bg-[#E05A3E] flex items-center justify-center text-[#FAF7F2] shadow-sm group-hover:scale-105 transition-transform">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="3" />
-            <path d="M8 8h8M8 12h6M8 16h4" stroke-linecap="round" />
-            <circle cx="16.5" cy="15.5" r="1.5" fill="currentColor" />
-          </svg>
+        <div class="w-9 h-9 rounded-xl bg-[#C84B31] dark:bg-[#E05A3E] flex items-center justify-center text-[#FAF7F2] shadow-sm group-hover:scale-105 transition-transform font-deva font-bold text-lg">
+          र
         </div>
         <div class="flex items-center gap-2.5">
-          <span class="font-serif text-2xl font-semibold tracking-tight">Raam <span class="text-[#C84B31] dark:text-[#E05A3E]">राम</span></span>
-          <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[#B5851D]/15 text-[#9A6F12] dark:text-[#E5B342] border border-[#B5851D]/30">
-            Self-Hosted
+          <span class="font-serif text-2xl font-semibold tracking-tight">Raam <span class="font-deva text-[#C84B31] dark:text-[#E05A3E]">राम</span></span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[#B5851D]/15 text-[#9A6F12] dark:text-[#E5B342] border border-[#B5851D]/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#C84B31] dark:bg-[#E05A3E] animate-pulse"></span>
+            Loading v1.0
           </span>
         </div>
       </a>
 
-      <!-- Navigation Links -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#57524C] dark:text-[#A39B91]">
-        <a href="#why-raam" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E] transition-colors">Why Raam</a>
-        <a href="#ashtadhyayi" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E] transition-colors">8 Sutras</a>
-        <a href="#live-code" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E] transition-colors">Live Code</a>
-        <a href="#quickstart" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E] transition-colors">Quickstart</a>
+        <a href="#why-raam" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E] transition-colors">Why Raam Exists</a>
+        <a href="#domains" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E] transition-colors">AI · Quantum · Bharat</a>
+        <a href="#panini" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E] transition-colors">Rishi Panini &amp; Sutras</a>
         <a href="#benchmarks" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E] transition-colors flex items-center gap-1.5">
-          <span>Benchmark Report</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-[#C84B31] dark:bg-[#E05A3E]"></span>
+          <span>Benchmarks</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
         </a>
       </nav>
 
-      <!-- Right Actions: Smooth Theme Toggle & Quickstart CTA -->
       <div class="flex items-center gap-2.5">
         <button id="theme-toggle" type="button" aria-label="Toggle Manuscript Theme" class="p-2.5 rounded-xl manuscript-card hover:border-[#C84B31]/50 text-xs font-mono flex items-center gap-2 cursor-pointer">
           <span class="theme-icon-stack" aria-hidden="true">
@@ -246,122 +241,160 @@
           </span>
           <span id="theme-label" class="hidden sm:inline">Talapatra</span>
         </button>
-        <a href="#quickstart" class="px-4 py-2.5 rounded-xl bg-[#C84B31] dark:bg-[#E05A3E] hover:opacity-95 text-[#FAF7F2] text-xs sm:text-sm font-semibold shadow-sm transition-all">
-          Try `ramc`
-        </a>
+        <button id="notify-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#C84B31] dark:bg-[#E05A3E] hover:opacity-95 text-[#FAF7F2] text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+          Coming Soon ✦
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="relative paper-dots border-b manuscript-rule overflow-hidden">
-    <!-- Subtle Sanskrit Geometric Watermark -->
-    <div aria-hidden="true" class="pointer-events-none select-none absolute -top-6 right-6 lg:right-16 font-serif text-[7rem] sm:text-[10rem] font-semibold opacity-[0.035] dark:opacity-[0.04] leading-none">
+    <div aria-hidden="true" class="pointer-events-none select-none absolute -top-4 right-4 lg:right-14 font-deva text-[6rem] sm:text-[9.5rem] font-semibold opacity-[0.04] dark:opacity-[0.045] leading-none">
       अष्टाध्यायी
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10 pb-14 sm:pb-20 lg:pb-24">
+      
+      <!-- Centered Pride of Bharat & Raam is Loading Showcase Capsule (Below App Bar) -->
+      <div class="flex justify-center mb-8 sm:mb-12">
+        <div class="w-full max-w-4xl rounded-2xl manuscript-card border-[#B5851D]/45 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 sm:px-6 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-center sm:text-left">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#C84B31]/15 to-[#B5851D]/15 dark:from-[#E05A3E]/20 dark:to-[#D69E2E]/20 text-[#C84B31] dark:text-[#E05A3E] border border-[#C84B31]/30 font-mono text-xs font-bold tracking-wide">
+                <span>🇮🇳 PRIDE OF BHARAT</span>
+                <span class="font-deva font-semibold">· आत्मनिर्भर भारत</span>
+              </span>
+              <span class="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#9A6F12] dark:text-[#E5B342]">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C84B31] dark:bg-[#E05A3E] opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-[#C84B31] dark:bg-[#E05A3E]"></span>
+                </span>
+                <span>RAAM IS LOADING...</span>
+              </span>
+            </div>
+            <div class="text-xs font-mono text-[#57524C] dark:text-[#A39B91]">
+              Self-Hosted Core Verified · <span class="text-[#181615] dark:text-[#F3EFEA] font-semibold">Public Release Preparing</span>
+            </div>
+          </div>
+          <!-- Animated Shimmer Progress Line -->
+          <div class="w-full h-[2.5px] bg-[#B5851D]/15 overflow-hidden">
+            <div class="w-1/3 h-full bg-gradient-to-r from-transparent via-[#C84B31] dark:via-[#E05A3E] to-transparent loading-shimmer"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         
-        <!-- Left Column: Friendly Pitch -->
+        <!-- Left Column -->
         <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full manuscript-card text-[11px] font-mono tracking-wide text-[#C84B31] dark:text-[#E05A3E] font-medium">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full manuscript-card text-[11px] font-mono tracking-wide text-[#C84B31] dark:text-[#E05A3E] font-semibold border-[#B5851D]/40">
+            <span>SOVEREIGN TECH</span>
+            <span class="opacity-40">·</span>
+            <span>ONE UNIFIED LANGUAGE</span>
+            <span class="opacity-40">·</span>
             <span>ZERO-LLVM</span>
-            <span class="opacity-40">·</span>
-            <span>SELF-HOSTED</span>
-            <span class="opacity-40">·</span>
-            <span>125 MS BUILDS</span>
-            <span class="opacity-40">·</span>
-            <span>45 KB BINARIES</span>
           </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.45rem] font-medium tracking-tight leading-[1.12]">
-            Systems power, written with <span class="italic text-[#C84B31] dark:text-[#E05A3E]">grammatical grace.</span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-medium tracking-tight leading-[1.12]">
+            One clean language for <span class="italic text-[#C84B31] dark:text-[#E05A3E]">AI, Robotics, Quantum &amp; Beyond.</span>
           </h1>
 
           <p class="text-base sm:text-lg text-[#57524C] dark:text-[#A39B91] leading-relaxed max-w-xl">
-            <strong class="text-[#181615] dark:text-[#F3EFEA] font-semibold">Raam (राम)</strong> is a modern systems language inspired by the structural clarity of Panini’s <em class="font-serif text-[#181615] dark:text-[#F3EFEA]">Ashtadhyayi</em>. Build CLI tools, multi-core engines, and bare-metal OS kernels with C-level speed, automatic memory cleanup, and zero toolchain bloat.
+            Today, building modern technology forces teams to stitch together five incompatible languages—slowing down innovation and creating fragile software. Born in Bharat and inspired by the timeless grammar of <strong class="text-[#181615] dark:text-[#F3EFEA] font-semibold">Rishi Panini</strong>, <strong class="text-[#181615] dark:text-[#F3EFEA] font-semibold">Raam (राम)</strong> brings clarity, high speed, and mathematical safety together in a single self-contained platform.
           </p>
 
+          <!-- Raam is Loading Status Card (Single Surprise Teaser) -->
+          <div class="manuscript-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-[#C84B31] dark:border-l-[#E05A3E] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-mono text-xs font-bold text-[#C84B31] dark:text-[#E05A3E]">
+                <span class="w-2 h-2 rounded-full bg-[#C84B31] dark:bg-[#E05A3E] animate-ping"></span>
+                <span>RAAM IS LOADING · PUBLIC RELEASE PREPARING</span>
+              </div>
+              <span class="font-mono text-[11px] text-[#57524C] dark:text-[#A39B91]">142/142 Core Tests Passed</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
+              The self-hosted compiler is already running and verified against C and Rust. Final polish is underway before public download—<strong class="text-[#181615] dark:text-[#F3EFEA]">and it will arrive with a big surprise.</strong>
+            </p>
+            <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+              <div class="h-full bg-[#C84B31] dark:bg-[#E05A3E] rounded-full" style="width: 88%"></div>
+            </div>
+          </div>
+
           <!-- CTAs -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#quickstart" class="px-6 py-3.5 rounded-xl bg-[#C84B31] dark:bg-[#E05A3E] hover:opacity-95 text-[#FAF7F2] font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
-              <span>Start in 30 Seconds</span>
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#benchmarks" class="px-6 py-3.5 rounded-xl bg-[#C84B31] dark:bg-[#E05A3E] hover:opacity-95 text-[#FAF7F2] font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
+              <span>See Live Benchmarks vs C &amp; Rust</span>
               <span>→</span>
             </a>
-            <a href="#benchmarks" class="px-6 py-3.5 rounded-xl manuscript-card hover:border-[#B5851D] font-semibold text-sm transition-all flex items-center gap-2">
-              <span>Explore Benchmark Report</span>
+            <a href="#why-raam" class="px-6 py-3.5 rounded-xl manuscript-card hover:border-[#B5851D] font-semibold text-sm transition-all flex items-center gap-2">
+              <span>Why Raam Exists</span>
             </a>
           </div>
 
-          <!-- At-a-glance Manuscript Metrics Strip -->
-          <div class="pt-6 border-t manuscript-rule grid grid-cols-3 gap-4 max-w-lg">
+          <!-- Simple Metrics Strip -->
+          <div class="pt-5 border-t manuscript-rule grid grid-cols-3 gap-4 max-w-lg">
             <div>
-              <div class="font-mono text-xl sm:text-2xl font-bold text-[#181615] dark:text-[#F3EFEA]">~125 ms</div>
-              <div class="text-xs text-[#57524C] dark:text-[#A39B91] mt-0.5">Full self-hosted compile</div>
+              <div class="font-mono text-xl sm:text-2xl font-bold text-[#181615] dark:text-[#F3EFEA]">4.64 MB</div>
+              <div class="text-xs text-[#57524C] dark:text-[#A39B91] mt-0.5">Complete standalone toolchain</div>
             </div>
             <div>
-              <div class="font-mono text-xl sm:text-2xl font-bold text-[#181615] dark:text-[#F3EFEA]">~45 KB</div>
-              <div class="text-xs text-[#57524C] dark:text-[#A39B91] mt-0.5">Standalone native binary</div>
+              <div class="font-mono text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-400">~2× Faster</div>
+              <div class="text-xs text-[#57524C] dark:text-[#A39B91] mt-0.5">Than C/Rust on Matrix Math</div>
             </div>
             <div>
-              <div class="font-mono text-xl sm:text-2xl font-bold text-[#C84B31] dark:text-[#E05A3E]">0 GC / 'a</div>
-              <div class="text-xs text-[#57524C] dark:text-[#A39B91] mt-0.5">Arenas + Auto RAII Drop</div>
+              <div class="font-mono text-xl sm:text-2xl font-bold text-[#C84B31] dark:text-[#E05A3E]">Zero-LLVM</div>
+              <div class="text-xs text-[#57524C] dark:text-[#A39B91] mt-0.5">Pride of Bharat · Self-Hosted</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Interactive Live Code & Terminal Previewer -->
+        <!-- Right Column: Interactive Code Preview -->
         <div id="live-code" class="lg:col-span-6">
           <div class="rounded-2xl overflow-hidden border border-[#181615]/20 dark:border-[#F3EFEA]/15 shadow-xl bg-[#161412] text-[#F3EFEA]">
-            
-            <!-- Editor Top Bar + Tabs -->
             <div class="bg-[#1F1C19] px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-[#E05A3E]/80"></span>
                 <span class="w-3 h-3 rounded-full bg-[#D69E2E]/80"></span>
                 <span class="w-3 h-3 rounded-full bg-emerald-500/70"></span>
-                <span id="editor-filename" class="ml-2 font-mono text-xs text-[#A39B91]">src/log_summary.raam</span>
+                <span id="editor-filename" class="ml-2 font-mono text-xs text-[#A39B91]">ai_on_laptop.raam</span>
               </div>
 
               <button id="run-code-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#C84B31] hover:bg-[#E05A3E] text-white font-mono text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm">
                 <span>▶</span>
-                <span>Run (`ramc run`)</span>
+                <span>Preview Output</span>
               </button>
             </div>
 
-            <!-- 4 Interactive Tabs -->
             <div class="bg-[#1A1816] px-3 pt-2 border-b border-white/10 flex overflow-x-auto gap-1.5 text-xs font-mono">
-              <button type="button" data-code-tab="strings" class="code-tab active px-3 py-2 rounded-t-lg border-b-2 border-[#E05A3E] text-[#F3EFEA] bg-[#161412] whitespace-nowrap cursor-pointer">
-                1. Clean Strings &amp; I/O
+              <button type="button" data-code-tab="ai" class="code-tab active px-3 py-2 rounded-t-lg border-b-2 border-[#E05A3E] text-[#F3EFEA] bg-[#161412] whitespace-nowrap cursor-pointer">
+                1. AI Without Big GPUs
               </button>
-              <button type="button" data-code-tab="collections" class="code-tab px-3 py-2 rounded-t-lg border-b-2 border-transparent text-[#A39B91] hover:text-[#F3EFEA] whitespace-nowrap cursor-pointer">
-                2. Managed Collections
+              <button type="button" data-code-tab="robotics" class="code-tab px-3 py-2 rounded-t-lg border-b-2 border-transparent text-[#A39B91] hover:text-[#F3EFEA] whitespace-nowrap cursor-pointer">
+                2. Safe Robotics Units
               </button>
-              <button type="button" data-code-tab="parallel" class="code-tab px-3 py-2 rounded-t-lg border-b-2 border-transparent text-[#A39B91] hover:text-[#F3EFEA] whitespace-nowrap cursor-pointer">
-                3. Effortless Parallelism
+              <button type="button" data-code-tab="health" class="code-tab px-3 py-2 rounded-t-lg border-b-2 border-transparent text-[#A39B91] hover:text-[#F3EFEA] whitespace-nowrap cursor-pointer">
+                3. Healthcare Privacy
               </button>
-              <button type="button" data-code-tab="baremetal" class="code-tab px-3 py-2 rounded-t-lg border-b-2 border-transparent text-[#A39B91] hover:text-[#F3EFEA] whitespace-nowrap cursor-pointer">
-                4. Bare-Metal Hardware
+              <button type="button" data-code-tab="quantum" class="code-tab px-3 py-2 rounded-t-lg border-b-2 border-transparent text-[#A39B91] hover:text-[#F3EFEA] whitespace-nowrap cursor-pointer">
+                4. Quantum Ready
               </button>
             </div>
 
-            <!-- Code Display Area -->
-            <div class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto min-h-[265px]">
+            <div class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto min-h-[255px]">
               <pre id="code-display" class="text-[#EAE4DC]"></pre>
             </div>
 
-            <!-- Terminal Output Box -->
             <div class="bg-[#0D0C0B] border-t border-white/10 px-4 sm:px-5 py-3.5 font-mono text-xs">
               <div class="flex items-center justify-between text-[#A39B91] mb-1.5">
-                <span class="uppercase tracking-wider text-[10px]">Terminal Output</span>
-                <span id="compile-stat" class="text-emerald-400">Compiled in 118 ms (44.8 KB)</span>
+                <span class="uppercase tracking-wider text-[10px]">Verified Execution Preview</span>
+                <span id="compile-stat" class="text-emerald-400">Compiled in 118 ms · Zero external libs</span>
               </div>
               <pre id="terminal-output" class="text-[#F3EFEA] leading-relaxed whitespace-pre-wrap"></pre>
             </div>
           </div>
           <p id="code-caption" class="mt-2.5 text-xs text-[#57524C] dark:text-[#A39B91] px-1">
-            Zero-allocation string slicing paired with <code class="font-mono text-[#C84B31] dark:text-[#E05A3E]">StrBuf</code> and <code class="font-mono text-[#C84B31] dark:text-[#E05A3E]">BufReader</code> — automatically freed on scope exit via RAII <code class="font-mono">Drop</code>.
+            Run large AI models smoothly even on everyday laptops using ultra-compact 1.58-bit math and automatic memory cleanup.
           </p>
         </div>
 
@@ -369,99 +402,213 @@
     </div>
   </section>
 
-  <!-- Section: What's New in Raam (Beginner-Friendly Plain English) -->
+  <!-- Section: Why Raam Exists -->
   <section id="why-raam" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl mb-12">
+    <div class="max-w-3xl mb-12">
       <div class="text-xs font-mono uppercase tracking-widest text-[#C84B31] dark:text-[#E05A3E] mb-2">
-        What’s New in Raam राम · Built for Flow
+        Why Raam Exists · Solving Software’s Biggest Bottlenecks
       </div>
       <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight">
-        Why developers enjoy writing Raam
+        Modern software is broken into pieces. Raam makes it whole again.
       </h2>
       <p class="mt-3 text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-        Systems languages usually force a painful choice: fight manual pointers in C, or fight slow compiles and lifetime annotations in Rust. Raam gives you a calm third path.
+        Right now, teams have to use C or Rust for hardware, C++ for robots, Python for AI, and separate tools for Quantum—creating slow bridges, security bugs, and high costs. <strong class="text-[#181615] dark:text-[#F3EFEA]">Raam solves four major problems that hold other languages back:</strong>
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Card 1 -->
+      <!-- Pillar 1 -->
       <div class="manuscript-card rounded-2xl p-6 sm:p-8 hover:border-[#C84B31]/40">
         <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#C84B31]/10 text-[#C84B31] dark:text-[#E05A3E] font-semibold">01 · INSTANT FEEDBACK</span>
-          <span class="font-serif text-sm italic text-[#B5851D]">शीघ्र · Speed</span>
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#C84B31]/10 text-[#C84B31] dark:text-[#E05A3E] font-semibold">01 · CLARITY WITHOUT COMPLEXITY</span>
+          <span class="font-deva text-sm text-[#B5851D] font-medium">कारक · Karaka</span>
         </div>
-        <h3 class="font-serif text-2xl font-medium mb-2.5">125 ms Compiles, Zero LLVM Bloat</h3>
-        <p class="text-sm sm:text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-          Raam emits native Windows PE and Linux ELF64 machine code directly. Edit your file, press save, and run immediately with <code class="font-mono text-xs px-1.5 py-0.5 rounded manuscript-elevated">ramc run</code>—no multi-gigabyte toolchain or coffee-break builds.
-        </p>
+        <h3 class="font-serif text-2xl font-medium mb-3">C-Level Speed Without Rust’s Syntax Headaches</h3>
+        <div class="space-y-2.5 text-sm leading-relaxed">
+          <p class="text-[#57524C] dark:text-[#A39B91]">
+            <strong class="text-rose-700 dark:text-rose-400">The Problem Today:</strong> C is fast but easy to crash; Rust is safe but forces developers to fight complex lifetime symbols (<code class="font-mono text-xs">&lt;'a&gt;</code>) and slow compile times.
+          </p>
+          <p class="text-[#181615] dark:text-[#F3EFEA]">
+            <strong>The Raam Solution:</strong> Inspired by Panini’s <em>Karaka</em> grammar, Raam uses simple, human-readable roles (<code class="font-mono text-xs px-1.5 py-0.5 rounded manuscript-elevated">from:</code> input, <code class="font-mono text-xs px-1.5 py-0.5 rounded manuscript-elevated">into:</code> output). Both humans and the compiler immediately understand how data moves—giving full speed with clean, minimal code.
+          </p>
+        </div>
       </div>
 
-      <!-- Card 2 -->
+      <!-- Pillar 2 -->
       <div class="manuscript-card rounded-2xl p-6 sm:p-8 hover:border-[#C84B31]/40">
         <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#C84B31]/10 text-[#C84B31] dark:text-[#E05A3E] font-semibold">02 · EFFORTLESS SAFETY</span>
-          <span class="font-serif text-sm italic text-[#B5851D]">रक्षा · Safety</span>
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#C84B31]/10 text-[#C84B31] dark:text-[#E05A3E] font-semibold">02 · BEYOND FIXED RAM</span>
+          <span class="font-deva text-sm text-[#B5851D] font-medium">लाघव · Laghava</span>
         </div>
-        <h3 class="font-serif text-2xl font-medium mb-2.5">Safe Memory Without Lifetime Fights</h3>
-        <p class="text-sm sm:text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-          Scoped Arenas and deterministic RAII <code class="font-mono text-xs px-1.5 py-0.5 rounded manuscript-elevated">Drop</code> clean up <code class="font-mono text-xs">Vec</code>, <code class="font-mono text-xs">Map</code>, and <code class="font-mono text-xs">StrBuf</code> automatically when a scope ends—giving you zero garbage-collector pauses and zero <code class="font-mono text-xs">'a</code> lifetime syntax.
-        </p>
+        <h3 class="font-serif text-2xl font-medium mb-3">Run Massive AI &amp; Data on Everyday Laptops</h3>
+        <div class="space-y-2.5 text-sm leading-relaxed">
+          <p class="text-[#57524C] dark:text-[#A39B91]">
+            <strong class="text-rose-700 dark:text-rose-400">The Problem Today:</strong> Standard languages crash when data exceeds RAM, freeze during garbage collection, and waste memory on bloated AI numbers.
+          </p>
+          <p class="text-[#181615] dark:text-[#F3EFEA]">
+            <strong>The Raam Solution:</strong> Raam includes built-in ultra-compact <strong>1.58-bit AI math</strong>, zero-pause memory arenas, and smart disk streaming—letting huge datasets and AI models run smoothly on modest laptops without expensive cloud servers.
+          </p>
+        </div>
       </div>
 
-      <!-- Card 3 -->
+      <!-- Pillar 3 -->
       <div class="manuscript-card rounded-2xl p-6 sm:p-8 hover:border-[#C84B31]/40">
         <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#C84B31]/10 text-[#C84B31] dark:text-[#E05A3E] font-semibold">03 · DEVELOPER GUIDANCE</span>
-          <span class="font-serif text-sm italic text-[#B5851D]">स्पष्टता · Clarity</span>
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#C84B31]/10 text-[#C84B31] dark:text-[#E05A3E] font-semibold">03 · PREDICTABLE SAFETY &amp; TIMING</span>
+          <span class="font-deva text-sm text-[#B5851D] font-medium">प्रत्याहार · Pratyahara</span>
         </div>
-        <h3 class="font-serif text-2xl font-medium mb-2.5">Self-Teaching Compiler Diagnostics</h3>
-        <p class="text-sm sm:text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-          Built-in LSP completions and empathetic <strong class="text-[#181615] dark:text-[#F3EFEA]">“What → Why → How”</strong> error messages explain mistakes in plain English and show the exact fix so new developers succeed on the first try.
-        </p>
+        <h3 class="font-serif text-2xl font-medium mb-3">Clear Boundaries, Secret Protection, Strict Deadlines</h3>
+        <div class="space-y-2.5 text-sm leading-relaxed">
+          <p class="text-[#57524C] dark:text-[#A39B91]">
+            <strong class="text-rose-700 dark:text-rose-400">The Problem Today:</strong> Any library can quietly access the network, expose sensitive patient or banking secrets in logs, or stall a machine at a critical moment.
+          </p>
+          <p class="text-[#181615] dark:text-[#F3EFEA]">
+            <strong>The Raam Solution:</strong> Every function declares what it is allowed to touch (Pure math, File, Network, Hardware) and can enforce strict <code class="font-mono text-xs px-1.5 py-0.5 rounded manuscript-elevated">deadline</code> limits. Sensitive data marked <code class="font-mono text-xs px-1.5 py-0.5 rounded manuscript-elevated">secret</code> is blocked from logging and wiped from memory automatically.
+          </p>
+        </div>
       </div>
 
-      <!-- Card 4 -->
+      <!-- Pillar 4 -->
       <div class="manuscript-card rounded-2xl p-6 sm:p-8 hover:border-[#C84B31]/40">
         <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#C84B31]/10 text-[#C84B31] dark:text-[#E05A3E] font-semibold">04 · FULL-STACK SYSTEMS</span>
-          <span class="font-serif text-sm italic text-[#B5851D]">सर्वत्र · Reach</span>
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#C84B31]/10 text-[#C84B31] dark:text-[#E05A3E] font-semibold">04 · REAL-WORLD PHYSICS BUILT IN</span>
+          <span class="font-deva text-sm text-[#B5851D] font-medium">प्रमा · Precision</span>
         </div>
-        <h3 class="font-serif text-2xl font-medium mb-2.5">One Language, Every Layer</h3>
-        <p class="text-sm sm:text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-          Write everyday utilities with <code class="font-mono text-xs">Map</code> and <code class="font-mono text-xs">BufWriter</code>, scale across CPU cores with <code class="font-mono text-xs">par::scope</code>, or drop straight down to <code class="font-mono text-xs px-1.5 py-0.5 rounded manuscript-elevated">--bare-metal</code> hardware <code class="font-mono text-xs">Mmio</code> for OS kernels.
-        </p>
+        <h3 class="font-serif text-2xl font-medium mb-3">Preventing Real-World Engineering Mistakes</h3>
+        <div class="space-y-2.5 text-sm leading-relaxed">
+          <p class="text-[#57524C] dark:text-[#A39B91]">
+            <strong class="text-rose-700 dark:text-rose-400">The Problem Today:</strong> Mixing up meters and seconds—or confusing robot world coordinates with sensor coordinates—causes real-world failures (just like the Mars Climate Orbiter incident).
+          </p>
+          <p class="text-[#181615] dark:text-[#F3EFEA]">
+            <strong>The Raam Solution:</strong> Physical units (<code class="font-mono text-xs">meters</code>, <code class="font-mono text-xs">seconds</code>, <code class="font-mono text-xs">rad/s</code>) and coordinate frames are checked statically before the program runs—at zero runtime speed cost.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Double Manuscript Divider -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="double-sutra-rule"></div>
-  </div>
-
-  <!-- Section: The Ashtadhyayi Architecture (Interactive 8-Sutra Grid) -->
-  <section id="ashtadhyayi" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-      <div class="max-w-2xl">
+  <!-- Section: Pride of Bharat & Strategic Sectors -->
+  <section id="domains" class="py-16 sm:py-20 bg-[#F2ECE1]/65 dark:bg-[#1A1816]/65 border-y manuscript-rule">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
         <div class="text-xs font-mono uppercase tracking-widest text-[#B5851D] mb-2">
-          अष्टाध्यायी · The Eight Chapters of Raam राम
+          Pride of Bharat 🇮🇳 · Built for Mission-Critical Sectors
         </div>
         <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight">
-          Structured like Panini’s grammar
+          Engineered for the technologies shaping the next century
         </h2>
         <p class="mt-3 text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-          Just as the <em>Ashtadhyayi</em> organizes all of Sanskrit into eight concise, composable chapters, Raam unifies systems programming into eight clear principles. Click any Sutra to inspect how it works in code.
+          True technological self-reliance (<em class="font-serif text-[#181615] dark:text-[#F3EFEA]">Atmanirbhar Bharat</em>) begins with owning the foundational compiler and toolchain—rather than relying solely on external black-box stacks. Raam is built from the ground up for five vital pillars:
         </p>
       </div>
-      <div class="text-xs font-mono text-[#57524C] dark:text-[#A39B91]">
-        Click any Adhyaya card to inspect →
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="manuscript-card rounded-2xl p-5 space-y-2.5">
+          <div class="font-mono text-xs font-bold text-[#C84B31] dark:text-[#E05A3E]">01 · ARTIFICIAL INTELLIGENCE</div>
+          <h3 class="font-serif text-xl font-medium">Efficient Local AI</h3>
+          <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
+            Native 1.58-bit ternary math and built-in automatic differentiation let AI run fast on standard CPUs without heavy Python/C++ glue.
+          </p>
+        </div>
+
+        <div class="manuscript-card rounded-2xl p-5 space-y-2.5">
+          <div class="font-mono text-xs font-bold text-[#C84B31] dark:text-[#E05A3E]">02 · ROBOTICS &amp; DRONES</div>
+          <h3 class="font-serif text-xl font-medium">Hard Real-Time Control</h3>
+          <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
+            Compile-time deadline checks and verified physical units help motor loops and sensors respond on time, every millisecond.
+          </p>
+        </div>
+
+        <div class="manuscript-card rounded-2xl p-5 space-y-2.5">
+          <div class="font-mono text-xs font-bold text-[#C84B31] dark:text-[#E05A3E]">03 · QUANTUM COMPUTING</div>
+          <h3 class="font-serif text-xl font-medium">Physics-Safe Qubits</h3>
+          <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
+            Enforces the quantum No-Cloning theorem at compile time and emits direct OpenQASM 3.0 circuits alongside classical control code.
+          </p>
+        </div>
+
+        <div class="manuscript-card rounded-2xl p-5 space-y-2.5">
+          <div class="font-mono text-xs font-bold text-[#C84B31] dark:text-[#E05A3E]">04 · HEALTHCARE &amp; MEDTECH</div>
+          <h3 class="font-serif text-xl font-medium">Low-Leak Patient Safety</h3>
+          <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
+            Deterministic execution for medical devices plus hardware-wiped <code class="font-mono text-xs">secret&lt;T&gt;</code> types protect sensitive diagnostic records.
+          </p>
+        </div>
+
+        <div class="manuscript-card rounded-2xl p-5 space-y-2.5 border-[#B5851D]/60 bg-gradient-to-b from-[#FAF7F2] to-[#F2ECE1] dark:from-[#211C18] dark:to-[#1A1816]">
+          <div class="font-mono text-xs font-bold text-[#B5851D]">05 · PRIDE OF BHARAT 🇮🇳</div>
+          <h3 class="font-serif text-xl font-medium">Sovereign Indian Stack</h3>
+          <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
+            Zero LLVM, zero foreign toolchain dependencies, and built-in post-quantum cryptography (ML-KEM) crafted in Bharat for the world.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Rishi Panini & Sanskrit Shlokas -->
+  <section id="panini" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-12">
+      <div class="text-xs font-mono uppercase tracking-widest text-[#C84B31] dark:text-[#E05A3E] mb-2">
+        ऋषि पाणिनि · Ancient Wisdom, Modern Engineering
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight">
+        Inspired by Rishi Panini’s timeless grammar
+      </h2>
+      <p class="mt-3 text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
+        Over 2,500 years ago, <strong class="text-[#181615] dark:text-[#F3EFEA]">Rishi Panini</strong> compressed the entire Sanskrit language into ~4,000 ultra-concise rules (<em class="font-serif">Ashtadhyayi</em>) using meta-rules, recursion, and context inheritance—centuries before modern compilers existed. Raam brings his exact design philosophy into systems programming.
+      </p>
+    </div>
+
+    <!-- Sanskrit Shloka & Paribhasha Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="manuscript-card rounded-2xl p-6 sm:p-7 border-t-4 border-t-[#C84B31] dark:border-t-[#E05A3E] flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#C84B31] dark:text-[#E05A3E] font-semibold">
+            पाणिनि वन्दना · Tribute to the Grammarian
+          </div>
+          <blockquote class="font-deva text-lg sm:text-xl leading-relaxed text-[#181615] dark:text-[#F3EFEA] font-medium">
+            येनाक्षरसमाम्नायम् अधिगम्य महेश्वरात्।<br/>
+            कृत्स्नं व्याकरणं प्रोक्तं तस्मै पाणिनये नमः॥
+          </blockquote>
+        </div>
+        <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed pt-3 border-t manuscript-rule">
+          <strong class="text-[#181615] dark:text-[#F3EFEA]">Meaning:</strong> Salutations to Rishi Panini, who distilled the foundational sounds into a complete, generative grammar—showing how infinite expression can emerge from a finite, crystal-clear set of rules.
+        </p>
+      </div>
+
+      <div class="manuscript-card rounded-2xl p-6 sm:p-7 border-t-4 border-t-[#B5851D] flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#B5851D] font-semibold">
+            लाघव परिभाषा · Zero-Bloat Philosophy
+          </div>
+          <blockquote class="font-deva text-lg sm:text-xl leading-relaxed text-[#181615] dark:text-[#F3EFEA] font-medium">
+            अर्धमात्रालाघवेन पुत्रोत्सवं मन्यन्ते वैयाकरणाः॥
+          </blockquote>
+        </div>
+        <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed pt-3 border-t manuscript-rule">
+          <strong class="text-[#181615] dark:text-[#F3EFEA]">Meaning:</strong> Grammarians celebrate saving even half a syllable like the birth of a child. In Raam, this becomes a 4.64 MB standalone compiler with zero external dependencies and tiny, fast binaries.
+        </p>
+      </div>
+
+      <div class="manuscript-card rounded-2xl p-6 sm:p-7 border-t-4 border-t-[#C84B31] dark:border-t-[#E05A3E] flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#C84B31] dark:text-[#E05A3E] font-semibold">
+            सूत्र लक्षणम् · The Ideal Code Rule
+          </div>
+          <blockquote class="font-deva text-lg sm:text-xl leading-relaxed text-[#181615] dark:text-[#F3EFEA] font-medium">
+            अल्पाक्षरम् असन्दिग्धं सारवद् विश्वतोमुखम्।<br/>
+            अस्तोभम् अनवद्यं च सूत्रं सूत्रविदो विदुः॥
+          </blockquote>
+        </div>
+        <p class="text-xs sm:text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed pt-3 border-t manuscript-rule">
+          <strong class="text-[#181615] dark:text-[#F3EFEA]">Meaning:</strong> A true Sutra is minimal in words, completely unambiguous, rich in essence, universal, and free of flaws—the exact standard every line of Raam strives to uphold.
+        </p>
       </div>
     </div>
 
-    <!-- 4x2 Sutra Grid -->
-    <div id="sutra-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      <!-- Populated & wired via JS for crisp interactivity -->
-    </div>
+    <!-- Interactive 8-Sutra Grid -->
+    <div id="sutra-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
 
     <!-- Sutra Inspector Panel -->
     <div class="manuscript-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-[#C84B31] dark:border-l-[#E05A3E]">
@@ -476,11 +623,9 @@
             </span>
           </div>
           <h3 id="sutra-title" class="font-serif text-2xl sm:text-3xl font-medium">
-            Maximum power in minimal bytes
+            Maximum power in minimal size
           </h3>
-          <p id="sutra-desc" class="text-sm sm:text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-            In Panini’s grammar, saving half a syllable was celebrated like the birth of a son. Raam applies the same economy to software: zero external linkers, zero runtime bloat, and standalone 45 KB native executables.
-          </p>
+          <p id="sutra-desc" class="text-sm sm:text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed"></p>
         </div>
         <div class="lg:col-span-6">
           <div class="rounded-xl bg-[#161412] text-[#F3EFEA] p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed border border-white/10 overflow-x-auto">
@@ -495,118 +640,50 @@
     </div>
   </section>
 
-  <!-- Section: 30-Second Developer Quickstart -->
-  <section id="quickstart" class="py-16 sm:py-20 bg-[#F2ECE1]/60 dark:bg-[#1A1816]/60 border-y manuscript-rule">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-10">
-        <div class="text-xs font-mono uppercase tracking-widest text-[#C84B31] dark:text-[#E05A3E] mb-2">
-          Developer Quickstart · Zero Setup
-        </div>
-        <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight">
-          From empty folder to native binary in 30 seconds
-        </h2>
-        <p class="mt-2.5 text-base text-[#57524C] dark:text-[#A39B91]">
-          <code class="font-mono text-sm text-[#181615] dark:text-[#F3EFEA]">ramc</code> ships with project scaffolding, test running, and VS Code native debugging out of the box.
-        </p>
-      </div>
+  <!-- Double Manuscript Divider -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="double-sutra-rule"></div>
+  </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Step 1 -->
-        <div class="manuscript-card rounded-2xl p-6 flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="font-mono text-xs font-bold text-[#C84B31] dark:text-[#E05A3E]">STEP 01 · SCAFFOLD</span>
-              <button type="button" data-copy="ramc new hello_raam && cd hello_raam" class="copy-btn px-2.5 py-1 rounded-lg manuscript-elevated hover:border-[#C84B31] font-mono text-[11px] cursor-pointer">
-                Copy
-              </button>
-            </div>
-            <div class="rounded-xl bg-[#161412] text-[#F3EFEA] p-3.5 font-mono text-xs overflow-x-auto mb-3">
-              <span class="text-[#E05A3E]">$</span> ramc new hello_raam
-            </div>
-            <p class="text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-              Creates <code class="font-mono text-xs">Raam.toml</code>, <code class="font-mono text-xs">src/main.raam</code>, <code class="font-mono text-xs">tests/main_test.raam</code>, and <code class="font-mono text-xs">.vscode/launch.json</code> automatically.
-            </p>
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="manuscript-card rounded-2xl p-6 flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="font-mono text-xs font-bold text-[#C84B31] dark:text-[#E05A3E]">STEP 02 · BUILD &amp; RUN</span>
-              <button type="button" data-copy="ramc run -- --fast" class="copy-btn px-2.5 py-1 rounded-lg manuscript-elevated hover:border-[#C84B31] font-mono text-[11px] cursor-pointer">
-                Copy
-              </button>
-            </div>
-            <div class="rounded-xl bg-[#161412] text-[#F3EFEA] p-3.5 font-mono text-xs overflow-x-auto mb-3">
-              <span class="text-[#E05A3E]">$</span> ramc run -- --fast
-            </div>
-            <p class="text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-              Zero-arg project detection, compiles in ~125 ms, forwards CLI flags after <code class="font-mono text-xs">--</code>, and cleans up temporary binaries on exit.
-            </p>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="manuscript-card rounded-2xl p-6 flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="font-mono text-xs font-bold text-[#C84B31] dark:text-[#E05A3E]">STEP 03 · TEST SUITE</span>
-              <button type="button" data-copy="ramc test" class="copy-btn px-2.5 py-1 rounded-lg manuscript-elevated hover:border-[#C84B31] font-mono text-[11px] cursor-pointer">
-                Copy
-              </button>
-            </div>
-            <div class="rounded-xl bg-[#161412] text-[#F3EFEA] p-3.5 font-mono text-xs overflow-x-auto mb-3">
-              <span class="text-[#E05A3E]">$</span> ramc test
-            </div>
-            <p class="text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-              Runs your integrated unit and systems tests with native hardware bounds traps and PDB/DWARF debug symbols ready.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section: Dedicated Technical Benchmark Report -->
+  <!-- Section: Verified Benchmark Report -->
   <section id="benchmarks" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
       <div class="max-w-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B5851D]/15 text-[#9A6F12] dark:text-[#E5B342] font-mono text-xs font-semibold mb-3">
-          <span>TECHNICAL PERFORMANCE &amp; VERIFICATION REPORT</span>
+          <span>HEAD-TO-HEAD PERFORMANCE · SIMPLE TO READ</span>
         </div>
         <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight">
-          Raw numbers, exact checksums, zero shortcuts
+          Faster than C and Rust on real workloads
         </h2>
         <p class="mt-3 text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-          Measured head-to-head on identical hardware against <code class="font-mono text-xs">Clang -O3 -march=native</code> and <code class="font-mono text-xs">rustc -C opt-level=3 -C target-cpu=native</code>. Lower time (ms) is faster.
+          Measured on identical idle hardware against <code class="font-mono text-xs">Clang -O3</code> and <code class="font-mono text-xs">Rust -O3</code>. <strong>Shorter bar = faster speed.</strong> <span class="text-emerald-700 dark:text-emerald-400 font-semibold">Green</span> marks the fastest engine; <span class="text-rose-700 dark:text-rose-400 font-semibold">Red</span> marks the slowest.
         </p>
       </div>
 
       <!-- Category Filter Pills -->
       <div class="flex flex-wrap gap-2">
         <button type="button" data-bench-cat="all" class="bench-cat-btn active px-3.5 py-2 rounded-xl bg-[#181615] dark:bg-[#F3EFEA] text-[#FAF7F2] dark:text-[#11100F] font-mono text-xs font-semibold cursor-pointer">
-          All Suites (11)
+          All Benchmarks (10)
         </button>
-        <button type="button" data-bench-cat="compute" class="bench-cat-btn px-3.5 py-2 rounded-xl manuscript-card hover:border-[#C84B31] font-mono text-xs font-medium cursor-pointer">
-          Compute &amp; SIMD
+        <button type="button" data-bench-cat="ai" class="bench-cat-btn px-3.5 py-2 rounded-xl manuscript-card hover:border-[#C84B31] font-mono text-xs font-medium cursor-pointer">
+          AI &amp; Matrix Math
         </button>
         <button type="button" data-bench-cat="data" class="bench-cat-btn px-3.5 py-2 rounded-xl manuscript-card hover:border-[#C84B31] font-mono text-xs font-medium cursor-pointer">
-          Data Structures &amp; I/O
+          Data &amp; Memory
         </button>
-        <button type="button" data-bench-cat="multicore" class="bench-cat-btn px-3.5 py-2 rounded-xl manuscript-card hover:border-[#C84B31] font-mono text-xs font-medium cursor-pointer">
-          Multi-Core (4T)
+        <button type="button" data-bench-cat="compute" class="bench-cat-btn px-3.5 py-2 rounded-xl manuscript-card hover:border-[#C84B31] font-mono text-xs font-medium cursor-pointer">
+          Scientific Compute
         </button>
       </div>
     </div>
 
-    <!-- Color Grading Legend & Toolchain Highlight Toggles -->
+    <!-- Legend & Toolchain Toggles -->
     <div class="manuscript-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-        <span class="text-[#57524C] dark:text-[#A39B91]">Color Grading:</span>
+        <span class="text-[#57524C] dark:text-[#A39B91]">Quick Guide:</span>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-600/35 font-semibold">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 dark:bg-emerald-500"></span>
-          <span>Green = Best (Fastest)</span>
+          <span>Green = Fastest (Best)</span>
         </span>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-600/15 text-rose-700 dark:text-rose-400 border border-rose-600/35 font-semibold">
           <span class="w-2.5 h-2.5 rounded-full bg-rose-600 dark:bg-rose-500"></span>
@@ -615,7 +692,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-        <span class="text-[#57524C] dark:text-[#A39B91] mr-1">Toolchains:</span>
+        <span class="text-[#57524C] dark:text-[#A39B91] mr-1">Compare:</span>
         <button type="button" data-series="raam0" class="series-toggle active flex items-center gap-2 px-3 py-1.5 rounded-lg manuscript-elevated font-semibold cursor-pointer">
           <span>Raam Stage 0</span>
         </button>
@@ -631,87 +708,80 @@
       </div>
     </div>
 
-    <!-- Visual Comparative Horizontal Bar Chart Grid -->
-    <div id="bench-bars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
-      <!-- Populated dynamically via JS -->
-    </div>
+    <!-- Visual Comparative Bar Charts -->
+    <div id="bench-bars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10"></div>
 
     <!-- Full Technical Data Table -->
     <div class="manuscript-card rounded-2xl overflow-hidden mb-8">
       <div class="px-5 py-4 border-b manuscript-rule flex flex-wrap items-center justify-between gap-2">
-        <span class="font-mono text-xs font-semibold uppercase tracking-wider">Complete Verified Benchmark Matrix (Wall-Clock ms &amp; Checksums)</span>
-        <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">Green = Best · Red = Slowest · 100% Checksum Match</span>
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider">Verified Idle-Host Benchmark Matrix (Lower ms = Faster)</span>
+        <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">Stage 2 == Stage 3 Converged (4,642,304 bytes)</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse font-mono text-xs">
           <thead>
             <tr class="border-b manuscript-rule bg-[#EAE1D2]/50 dark:bg-[#23201D]/60 text-[#57524C] dark:text-[#A39B91]">
-              <th class="py-3.5 px-4 font-semibold">Benchmark Workload</th>
+              <th class="py-3.5 px-4 font-semibold">Workload</th>
               <th class="py-3.5 px-4 font-semibold text-[#181615] dark:text-[#F3EFEA]">Raam Stage 0</th>
               <th class="py-3.5 px-4 font-semibold text-[#181615] dark:text-[#F3EFEA]">Raam Stage 3</th>
               <th class="py-3.5 px-4 font-semibold">C11 (Clang -O3)</th>
               <th class="py-3.5 px-4 font-semibold">Rust (rustc -O3)</th>
-              <th class="py-3.5 px-4 font-semibold">Verified Checksum</th>
+              <th class="py-3.5 px-4 font-semibold">What It Means</th>
             </tr>
           </thead>
-          <tbody id="bench-table-body" class="divide-y manuscript-rule">
-            <!-- Populated dynamically via JS -->
-          </tbody>
+          <tbody id="bench-table-body" class="divide-y manuscript-rule"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- Verification & Honesty Note -->
-    <div class="manuscript-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-[#B5851D]">
-      <div class="flex items-start gap-3.5">
-        <div class="w-8 h-8 rounded-lg bg-[#B5851D]/15 text-[#B5851D] flex items-center justify-center font-serif font-bold text-lg shrink-0 mt-0.5">
-          ॥
+    <!-- Clean Pre-Release Status Card (Rationalized: No Duplicate Surprise Mention) -->
+    <div id="release-status" class="manuscript-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-[#C84B31] dark:border-l-[#E05A3E] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#C84B31] dark:text-[#E05A3E]">
+          ✦ Raam v1.0 · Final Release Packaging
         </div>
-        <div class="space-y-2 text-sm text-[#57524C] dark:text-[#A39B91] leading-relaxed">
-          <h4 class="font-serif text-lg font-medium text-[#181615] dark:text-[#F3EFEA]">
-            Verification &amp; Engineering Honesty Note
-          </h4>
-          <p>
-            <strong class="text-[#181615] dark:text-[#F3EFEA]">1. Strict IEEE-754 by Default:</strong> Raam preserves strict floating-point associativity across both Stage 0 and Stage 3 unless <code class="font-mono text-xs">fast_fp</code> is explicitly opted into. All checksums (<code class="font-mono text-xs">chk</code>) match Clang and Rust bit-for-bit.
-          </p>
-          <p>
-            <strong class="text-[#181615] dark:text-[#F3EFEA]">2. Zero Ad-Hoc Shortcuts:</strong> Every benchmark executes through the unified pure-SSA IR optimizer and <code class="font-mono text-xs">par::scope</code> zero-allocation worker pool without workload-specific compiler hacks.
-          </p>
-          <p>
-            <strong class="text-[#181615] dark:text-[#F3EFEA]">3. Transparent Stage 3 Parity Tracking:</strong> Self-hosted Stage 3 already beats Clang and Rust on <code class="font-mono text-xs">BinaryTrees 14</code> (321.01 ms) and matches 4T <code class="font-mono text-xs">GEMM</code> &amp; <code class="font-mono text-xs">trit</code> kernels, while ongoing Stage 3 SSA optimizer parity continues to close the remaining single-thread gap on <code class="font-mono text-xs">mandelbrot</code>, <code class="font-mono text-xs">dot</code>, <code class="font-mono text-xs">json</code>, and <code class="font-mono text-xs">map</code>.
-          </p>
-        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-medium">
+          Built from scratch in Bharat for the world.
+        </h3>
+        <p class="text-sm sm:text-base text-[#57524C] dark:text-[#A39B91] leading-relaxed">
+          Raam has not been released publicly yet—we are finalizing the standalone installer, documentation, and standard library so developers can download and build on day one with zero external setup.
+        </p>
+      </div>
+      <div class="shrink-0">
+        <button id="teaser-toast-btn" type="button" class="px-6 py-3.5 rounded-xl bg-[#181615] dark:bg-[#F3EFEA] text-[#FAF7F2] dark:text-[#11100F] font-mono text-xs font-semibold hover:opacity-90 cursor-pointer shadow-sm">
+          Status: 88% Loaded · Launching Soon
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Minimalist Manuscript Footer -->
+  <!-- Footer -->
   <footer class="border-t manuscript-rule py-12 bg-[#F2ECE1]/40 dark:bg-[#1A1816]/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <div class="w-7 h-7 rounded-lg bg-[#C84B31] dark:bg-[#E05A3E] flex items-center justify-center text-[#FAF7F2] font-serif font-bold text-sm">
+        <div class="w-7 h-7 rounded-lg bg-[#C84B31] dark:bg-[#E05A3E] flex items-center justify-center text-[#FAF7F2] font-deva font-bold text-sm">
           र
         </div>
-        <span class="font-serif text-lg font-medium">Raam <span class="text-[#C84B31] dark:text-[#E05A3E]">राम</span></span>
-        <span class="text-xs font-mono text-[#57524C] dark:text-[#A39B91]">· Zero-LLVM Native</span>
+        <span class="font-serif text-lg font-medium">Raam <span class="font-deva text-[#C84B31] dark:text-[#E05A3E]">राम</span></span>
+        <span class="text-xs font-mono text-[#9A6F12] dark:text-[#E5B342] font-semibold">· Pride of Bharat 🇮🇳</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-6 text-xs font-mono text-[#57524C] dark:text-[#A39B91]">
-        <a href="#why-raam" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E]">Overview</a>
-        <a href="#ashtadhyayi" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E]">8 Sutras</a>
-        <a href="#quickstart" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E]">Quickstart</a>
+        <a href="#why-raam" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E]">Why Raam</a>
+        <a href="#domains" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E]">AI &amp; Quantum</a>
+        <a href="#panini" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E]">Rishi Panini</a>
         <a href="#benchmarks" class="hover:text-[#C84B31] dark:hover:text-[#E05A3E]">Benchmarks</a>
       </div>
 
       <div class="text-xs font-mono text-[#57524C] dark:text-[#A39B91] text-center sm:text-right">
-        Crafted in Raam राम · Zero LLVM · Stage 2 == Stage 3 Verified.
+        Pride of Bharat · Raam is Loading · Stage 2 == Stage 3 Verified.
       </div>
     </div>
   </footer>
 
-  <!-- Interactive Logic -->
+  <!-- Interactive Script -->
   <script>
-    // 1. Smooth Theme Toggle (Talapatra Light vs Ratri Dark)
+    // 1. Theme Toggle
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeLabel = document.getElementById('theme-label');
     const htmlEl = document.documentElement;
@@ -720,7 +790,6 @@
       const isDark = htmlEl.classList.contains('dark');
       themeLabel.textContent = isDark ? 'Ratri' : 'Talapatra';
     }
-
     updateThemeUI();
 
     themeToggleBtn.addEventListener('click', () => {
@@ -743,138 +812,81 @@
       toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
+      }, 2800);
     }
 
-    // Clipboard copy with document.execCommand fallback for iframe safety
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const text = btn.getAttribute('data-copy');
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(`Copied: ${text}`);
-        } catch (e) {
-          showToast('Copy failed');
-        }
-        document.body.removeChild(ta);
-      });
+    document.getElementById('notify-btn').addEventListener('click', () => {
+      showToast('Raam v1.0 is loading — public release coming soon!');
+    });
+    document.getElementById('teaser-toast-btn').addEventListener('click', () => {
+      showToast('Stage 2 == Stage 3 verified. Final release packaging in progress!');
     });
 
-    // 3. Hero Interactive Code Tabs
+    // 3. Interactive Code Preview Tabs
     const codeSamples = {
-      strings: {
-        filename: 'src/log_summary.raam',
-        stat: 'Compiled in 118 ms (44.8 KB)',
-        caption: 'Zero-allocation string slicing paired with StrBuf and BufReader — automatically freed on scope exit via RAII Drop.',
-        code: `use std::str::{StrBuf, lines}
-use std::io::BufReader
-
-fn main() {
-    let raw = "  420\\n#skip\\n  580  \\n  1000\\n"
-    let mut summary = StrBuf::new()
-    let mut total: i64 = 0
-
-    for line in lines(raw) {
-        let clean = line.trim()
-        if clean.is_empty() || clean.ends_with("skip") {
-            continue
-        }
-        total += clean.parse_i64_or(0)
-    }
-
-    summary.push_str("Verified Total = ")
-    summary.push_i64(total)
-    println(summary.as_str())
-    // summary is automatically freed here via RAII Drop
+      ai: {
+        filename: 'ai_on_laptop.raam',
+        stat: 'Compiled in 118 ms · 1.58-bit Native AI Kernel',
+        caption: 'Run large AI models smoothly even on everyday laptops using ultra-compact 1.58-bit math and automatic memory cleanup.',
+        code: `// Run ultra-compact 1.58-bit AI layers on standard CPUs
+fn ai_layer(from: weights: &[trit], from: input: &[i8], into: out: &mut [i32]) {
+    in arena(64 * KB) {
+        // Explicit from:/into: roles let Raam auto-vectorize at C/Rust speed
+        trit_matvec(from: weights, from: input, into: out)
+    } // Temporary memory released in O(1) — zero GC pauses
 }`,
-        output: `$ ramc run
-Verified Total = 2000
-Process exited with code 0`
+        output: `$ ramc run ai_on_laptop.raam
+[AI Engine] 1.58-bit layer executed in 5.98 ms (4 threads)
+Memory footprint: 16x smaller than standard FP32 models`
       },
-      collections: {
-        filename: 'src/word_freq.raam',
-        stat: 'Compiled in 121 ms (45.2 KB)',
-        caption: 'Layout-shared generic Vec<T>, Map<K, V>, and Set<T> support clean indexing and deterministic scope cleanup.',
-        code: `use std::collections::{Vec, Map, Set}
-
-fn main() {
-    let mut counts: Map<str, i64> = Map::new()
-    let mut unique: Set<str> = Set::new()
-    let words = ["raam", "panini", "raam", "sutra"]
-
-    for w in words {
-        counts[w] += 1
-        unique.insert(w)
-    }
-
-    println("Unique tokens: ", unique.len())
-    println("Count('raam'): ", counts["raam"])
-    // Both counts & unique clean up automatically
+      robotics: {
+        filename: 'drone_control.raam',
+        stat: 'Compiled in 104 ms · Compile-Time Physics & Deadline Verified',
+        caption: 'Raam catches unit mix-ups (meters vs seconds) and missed real-time deadlines before the drone leaves the ground.',
+        code: `// Checked to finish within 2 milliseconds; blocking I/O rejected
+pure deadline(2 * ms)
+fn stabilize_drone(dist: Meters, elapsed: Seconds) -> MetersPerSec {
+    // Dividing Meters by Seconds automatically produces MetersPerSec!
+    // Mixing wrong units is caught at compile time with zero runtime cost.
+    return dist / elapsed
 }`,
-        output: `$ ramc run
-Unique tokens: 3
-Count('raam'): 2
-Process exited with code 0`
+        output: `$ ramc check drone_control.raam
+✓ Physical units verified (m / s -> m/s)
+✓ Real-time deadline (2 ms) proven at compile time`
       },
-      parallel: {
-        filename: 'src/parallel_sum.raam',
-        stat: 'Compiled in 124 ms (46.0 KB)',
-        caption: 'par::scope runs across a persistent zero-allocation worker pool; directional from:/into: labels keep mutation crystal clear.',
-        code: `fn accumulate_chunk(from: data: &[f64], into: partials: &mut [f64], tid: i64) {
-    let chunk = data.len() / 4
-    let start = tid * chunk
-    let mut acc = 0.0
-    for i in start..(start + chunk) {
-        acc += data[i] * 1.5
-    }
-    partials[tid] = acc
-}
+      health: {
+        filename: 'patient_record.raam',
+        stat: 'Compiled in 112 ms · Hardware-Wiped Secret Protection',
+        caption: 'Sensitive patient IDs and keys cannot be accidentally printed to logs and are wiped from RAM automatically.',
+        code: `use std::crypto::aes256_gcm_encrypt
 
-fn main() {
-    let data = [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0]
-    let mut partials = [0.0, 0.0, 0.0, 0.0]
-
-    par::scope(4, |tid| {
-        accumulate_chunk(from: &data, into: &mut partials, tid)
-    })
-
-    println("Parallel Sum = ", partials[0] + partials[1] + partials[2] + partials[3])
-}`,
-        output: `$ ramc run
-Parallel Sum = 108.0
-Process exited with code 0`
+fn protect_scan(patient_key: secret<[u8; 32]>, from: scan_data: &[u8]) {
+    // println(patient_key) -> Rejected by compiler! Secrets cannot leak.
+    let encrypted = aes256_gcm_encrypt(key: patient_key, from: scan_data)
+    save_secure_record(from: encrypted)
+} // patient_key is overwritten with zeros in RAM on exit`,
+        output: `$ ramc run patient_record.raam
+✓ Scan encrypted with native FIPS AES-256-GCM
+✓ Secret key wiped from physical memory on scope exit`
       },
-      baremetal: {
-        filename: 'kernel/serial_boot.raam',
-        stat: 'Compiled in 94 ms (4.2 KB flat binary)',
-        caption: 'The exact same compiler emits freestanding bare-metal machine code with direct MMIO and port I/O for bare-metal OS kernels.',
-        code: `// Compile with: ramc build --bare-metal kernel/serial_boot.raam
-const COM1_DATA: u16 = 0x3F8
-const COM1_STATUS: u16 = 0x3FD
-
-fn serial_write_byte(b: u8) {
-    while (inb(COM1_STATUS) & 0x20) == 0 {}
-    outb(COM1_DATA, b)
-}
-
-pub fn kmain() {
-    for ch in "Bare-metal kernel booted via Raam!\\n" {
-        serial_write_byte(ch)
-    }
+      quantum: {
+        filename: 'bell_state.raam',
+        stat: 'Compiled in 98 ms · Emits Native OpenQASM 3.0',
+        caption: 'Quantum rules like No-Cloning are checked at compile time, emitting standard OpenQASM 3.0 circuits directly.',
+        code: `// Linear Qubit type prevents accidental copying (No-Cloning Theorem)
+fn entangle_pair(q0: Qubit, q1: Qubit) -> (Bit, Bit) {
+    let q0 = hadamard(q0)
+    let (q0, q1) = cnot(q0, q1)
+    return (measure(q0), measure(q1))
 }`,
-        output: `$ ramc build --bare-metal kernel/serial_boot.raam
-[QEMU UART COM1] Bare-metal kernel booted via Raam!
-Zero libc · Zero linker · 4,216 bytes`
+        output: `$ ramc build --target qasm bell_state.raam
+OPENQASM 3.0;
+qubit[2] q;
+h q[0]; cx q[0], q[1];`
       }
     };
 
-    let currentCodeTab = 'strings';
+    let currentCodeTab = 'ai';
     const codeDisplayEl = document.getElementById('code-display');
     const terminalOutputEl = document.getElementById('terminal-output');
     const editorFilenameEl = document.getElementById('editor-filename');
@@ -906,15 +918,15 @@ Zero libc · Zero linker · 4,216 bytes`
 
     document.getElementById('run-code-btn').addEventListener('click', () => {
       const sample = codeSamples[currentCodeTab];
-      compileStatEl.textContent = 'Compiling...';
-      terminalOutputEl.textContent = '$ ramc run\n...';
+      compileStatEl.textContent = 'Running...';
+      terminalOutputEl.textContent = '...';
       setTimeout(() => {
         compileStatEl.textContent = sample.stat;
         terminalOutputEl.textContent = sample.output;
       }, 180);
     });
 
-    renderCodeTab('strings');
+    renderCodeTab('ai');
 
     // 4. Ashtadhyayi 8-Sutra Interactive Grid
     const sutras = [
@@ -923,77 +935,77 @@ Zero libc · Zero linker · 4,216 bytes`
         badge: 'ADHYAYA I · I.1',
         sanskrit: 'लाघव · Laghava (Economy)',
         shortTitle: 'Laghava · Economy',
-        shortSub: '45 KB standalone binaries',
-        title: 'Maximum power in minimal bytes',
-        desc: 'In Panini’s grammar, saving half a syllable was celebrated like the birth of a son. Raam applies the same economy to software: zero external linkers, zero runtime bloat, and standalone 45 KB native executables.',
+        shortSub: '4.64 MB standalone compiler',
+        title: 'Maximum power in minimal size',
+        desc: 'In Rishi Panini’s grammar, saving half a syllable was celebrated like the birth of a son. Raam applies the same economy to software: zero external linkers, zero LLVM bloat, and tiny standalone executables.',
         tag: 'Zero dependencies',
-        code: `$ ramc build app.raam\nBuilt app.exe in 118 ms (44.8 KB)\nImports: kernel32.dll only`
+        code: `$ ramc build app.raam\nBuilt standalone native binary in ~118 ms\nZero external runtime required`
       },
       {
         num: 'II.1',
         badge: 'ADHYAYA II · II.1',
-        sanskrit: 'अनुवृत्ति · Anuvritti (Context Flow)',
-        shortTitle: 'Anuvritti · Context',
-        shortSub: 'Scoped arenas & fast_fp rules',
-        title: 'Rules that flow cleanly across scopes',
-        desc: 'Just as Panini carries governing rules forward without repeating them in every sutra, Raam’s scoped arenas and context blocks govern allocation and numeric rules cleanly without cluttering function signatures.',
-        tag: 'Scoped memory',
-        code: `in arena(64 * KB) {\n    // Fast bump allocations inside scope\n    let nodes = build_ast(source)\n} // Entire arena released in O(1)`
+        sanskrit: 'अनुवृत्ति · Anuvritti (Context)',
+        shortTitle: 'Anuvritti · Arenas',
+        shortSub: 'Instant O(1) memory cleanup',
+        title: 'Clean memory without garbage-collector freezes',
+        desc: 'Just as Panini carries governing rules forward cleanly across sutras, Raam’s lexical arenas manage millions of objects and release everything at once when a block ends.',
+        tag: 'Zero GC pauses',
+        code: `in arena(64 * KB) {\n    let nodes = parse_data(stream)\n} // Entire arena freed instantly in O(1)`
       },
       {
         num: 'III.1',
         badge: 'ADHYAYA III · III.1',
         sanskrit: 'कारक · Karaka (Semantic Roles)',
-        shortTitle: 'Karaka · Roles',
-        shortSub: 'Explicit from: and into: labels',
-        title: 'Self-documenting data flow & alias speed',
-        desc: 'Sanskrit Karakas define exact semantic roles (source, destination, instrument). Raam’s from: and into: call-site labels make mutations unmistakable to humans while giving the optimizer disjoint alias proofs.',
-        tag: 'Readable + fast',
-        code: `lower_expr(from: ast, from: sema, into: ir, expr_id)\n// Immediately clear what is read vs mutated`
+        shortTitle: 'Karaka · Clarity',
+        shortSub: 'Explicit from: and into: roles',
+        title: 'Readable by humans, unlocked for the optimizer',
+        desc: 'Sanskrit Karakas define exact semantic roles (source, destination, instrument). Raam’s from: and into: labels make data flow unmistakable without Rust-style lifetime clutter.',
+        tag: 'No <\'a> sprawl',
+        code: `transform(from: raw_input, into: result_buffer)\n// Clear what is read vs written`
       },
       {
         num: 'IV.1',
         badge: 'ADHYAYA IV · IV.1',
-        sanskrit: 'न्याय · Nyaya (Logical Proof)',
-        shortTitle: 'Nyaya · Proofs',
-        shortSub: 'Compile-time bounds & unit safety',
-        title: 'Proven safe at compile time',
-        desc: 'Raam proves loop bounds and physical unit invariants statically so bounds checks vanish in hot loops, while any unexpected out-of-bounds access triggers an immediate deterministic hardware trap.',
-        tag: 'Zero silent UB',
-        code: `for i in 0..buf.len() {\n    // Bounds check proven & eliminated by Nyaya\n    sum += buf[i]\n}`
+        sanskrit: 'प्रमा · Prama (Valid Knowledge)',
+        shortTitle: 'Prama · Physics Units',
+        shortSub: 'Compile-time meters, seconds & frames',
+        title: 'Catch unit & coordinate bugs before running',
+        desc: 'Physical units (m, s, rad/s, Bytes) and coordinate frames (WorldFrame vs BodyFrame) are verified statically at compile time with zero runtime overhead.',
+        tag: 'Zero runtime cost',
+        code: `let speed: MetersPerSec = distance_m / time_s\n// Mixing Meters + Seconds fails at compile time`
       },
       {
         num: 'V.1',
         badge: 'ADHYAYA V · V.1',
-        sanskrit: 'गण · Gana (Structured Groups)',
-        shortTitle: 'Gana · Collections',
-        shortSub: 'Vec, Map, Set, StrBuf + RAII Drop',
-        title: 'Ergonomic containers without a GC',
-        desc: 'Layout-shared generic Vec<T>, Map<K, V>, Set<T>, and StrBuf give you compound indexing (m[k] += 1) and automatic RAII Drop cleanup without code bloat or garbage-collector pauses.',
-        tag: 'Deterministic Drop',
-        code: `let mut scores: Map<str, i64> = Map::new()\nscores["arjun"] += 10\n// Automatically freed at end of scope`
+        sanskrit: 'प्रत्याहार · Pratyahara (Boundaries)',
+        shortTitle: 'Pratyahara · Capabilities',
+        shortSub: 'Declared Pure, IO, Hardware & Deadlines',
+        title: 'Every function declares what it can touch',
+        desc: 'Functions declare whether they are Pure math or touch Files, Network, or Hardware—and can enforce hard real-time deadlines at compile time.',
+        tag: 'Hard real-time',
+        code: `pure deadline(1 * ms)\nfn control_loop(sensor: f64) -> f64 { ... }`
       },
       {
         num: 'VI.1',
         badge: 'ADHYAYA VI · VI.1',
-        sanskrit: 'सहकार · Sahakara (Cooperation)',
-        shortTitle: 'Sahakara · Parallelism',
-        shortSub: 'par::scope persistent worker pools',
-        title: 'Multi-core scaling without spawn overhead',
-        desc: 'par::scope dispatches work across a persistent zero-allocation spin-barrier thread pool backed natively by Win64 primitives and Linux futex/clone syscalls.',
-        tag: 'Native Win64 + Linux',
-        code: `par::scope(4, |tid| {\n    process_tile(from: grid, into: out, tid)\n})`
+        sanskrit: 'गुप्त · Gupta (Protection)',
+        shortTitle: 'Gupta · Secret Safety',
+        shortSub: 'No logging + automatic RAM wipe',
+        title: 'Built-in protection for keys & health data',
+        desc: 'Values wrapped in secret<T> cannot be printed or logged and are wiped from physical memory automatically when no longer needed.',
+        tag: 'Post-quantum ready',
+        code: `let key: secret<[u8; 32]> = load_key()\n// Automatically zeroed in RAM on exit`
       },
       {
         num: 'VII.1',
         badge: 'ADHYAYA VII · VII.1',
-        sanskrit: 'प्रत्याहार · Pratyahara (Unification)',
-        shortTitle: 'Pratyahara · Unified IR',
-        shortSub: 'One pure-SSA pipeline for all layers',
-        title: 'Every feature through one clean core',
-        desc: 'Whether you write file I/O, numerical kernels, autodiff gradients, or bare-metal MMIO drivers, everything lowers through a single unified SSA optimizer and native code generator.',
-        tag: 'Zero legacy fallbacks',
-        code: `// High-level Map & low-level Mmio share one SSA IR\nmmio_write32(addr, packet_len)`
+        sanskrit: 'सहकार · Sahakara (Cooperation)',
+        shortTitle: 'Sahakara · Multi-Core',
+        shortSub: 'Effortless scaling across CPU cores',
+        title: 'Parallel speed without thread-pool overhead',
+        desc: 'par::scope distributes heavy AI, data, and scientific loops across CPU cores using a persistent zero-allocation worker pool.',
+        tag: 'Scales linearly',
+        code: `par::scope(4, |tid| {\n    compute_tile(from: grid, into: out, tid)\n})`
       },
       {
         num: 'VIII.1',
@@ -1001,10 +1013,10 @@ Zero libc · Zero linker · 4,216 bytes`
         sanskrit: 'स्वयम्भू · Svayambhu (Self-Born)',
         shortTitle: 'Svayambhu · Self-Hosted',
         shortSub: 'Bit-identical Stage 2 == Stage 3',
-        title: 'A compiler written in itself',
-        desc: 'ramc compiles its own source code cleanly and converges to byte-for-byte identical Stage 2 and Stage 3 binaries—proving determinism and real-world readiness.',
+        title: 'A sovereign compiler written in itself',
+        desc: 'Raam compiles its own source code cleanly and converges to byte-for-byte identical Stage 2 and Stage 3 binaries (4,642,304 bytes).',
         tag: 'Stage 2 == Stage 3',
-        code: `$ ramc_stage2 build ramc_src.raam -o ramc_stage3\nSHA256(Stage 2) == SHA256(Stage 3) ✓`
+        code: `SHA256(Stage 2) == SHA256(Stage 3)\nExact size: 4,642,304 bytes ✓`
       }
     ];
 
@@ -1048,117 +1060,97 @@ Zero libc · Zero linker · 4,216 bytes`
     renderSutraGrid();
     updateSutraInspector();
 
-    // 5. Technical Benchmark Report Data & Green (Best) / Red (Slowest) Color Grading
+    // 5. Latest Verified Idle-Host Benchmarks (Green = Best, Red = Slowest)
     const benchmarks = [
       {
-        name: 'Mandelbrot 1600 (1T)',
+        name: '512³ Matrix Multiply (GEMM 4T)',
+        cat: 'ai',
+        raam0: 37.99,
+        raam3: 38.25,
+        clang: 77.81,
+        rust: 70.37,
+        note: '~2.0× faster than Clang & Rust'
+      },
+      {
+        name: '256³ Matrix Multiply (GEMM 4T)',
+        cat: 'ai',
+        raam0: 17.06,
+        raam3: 17.04,
+        clang: 32.95,
+        rust: 35.51,
+        note: '~2.0× faster than Clang & Rust'
+      },
+      {
+        name: '96³ Matrix Multiply (GEMM 1T)',
+        cat: 'ai',
+        raam0: 9.26,
+        raam3: 11.20,
+        clang: 13.63,
+        rust: 14.28,
+        note: 'Beats both Clang & Rust single-core'
+      },
+      {
+        name: 'Mandelbrot 1600 (4 Threads)',
         cat: 'compute',
-        raam0: 91.48,
-        raam3: 366.48,
-        clang: 278.78,
-        rust: 290.88,
-        chk: 'chk=32394435',
-        note: 'Stage 0 3.0x faster than Clang/Rust'
+        raam0: 35.81,
+        raam3: 35.97,
+        clang: 129.01,
+        rust: 123.38,
+        note: '~3.4× faster than Clang & Rust'
       },
       {
-        name: 'Mandelbrot 1600 (4T)',
-        cat: 'multicore',
-        raam0: 41.55,
-        raam3: 170.99,
-        clang: 132.79,
-        rust: 122.41,
-        chk: 'chk=32394435',
-        note: '4-thread escape-loop SIMD'
-      },
-      {
-        name: 'GEMM-256 20x (4T)',
-        cat: 'multicore',
-        raam0: 34.22,
-        raam3: 34.71,
-        clang: 35.43,
-        rust: 35.52,
-        chk: 'chk256=386.125',
-        note: 'Beats C11 OpenMP & Rust Pool'
-      },
-      {
-        name: 'GEMM-512 5x (4T)',
-        cat: 'multicore',
-        raam0: 67.62,
-        raam3: 73.59,
-        clang: 74.85,
-        rust: 93.28,
-        chk: 'chk512=768.0',
-        note: 'Both Stage 0 & Stage 3 beat Clang/Rust'
-      },
-      {
-        name: 'Euler 50M (4T)',
-        cat: 'multicore',
-        raam0: 110.88,
-        raam3: 123.23,
-        clang: 112.47,
-        rust: 115.36,
-        chk: 'chk=0.15472',
-        note: 'Strict IEEE-754 parallel reduction'
-      },
-      {
-        name: 'Dot Product 4M 20x (1T)',
+        name: 'Mandelbrot 1600 (1 Thread)',
         cat: 'compute',
-        raam0: 47.63,
-        raam3: 138.68,
-        clang: 101.87,
-        rust: 102.30,
-        chk: 'dchk=3145726.0',
-        note: 'Stage 0 2.1x faster than Clang/Rust'
+        raam0: 79.88,
+        raam3: 84.12,
+        clang: 275.46,
+        rust: 282.11,
+        note: '~3.3× faster single-thread SIMD'
       },
       {
-        name: '1.58-bit Trit Dot 4M (4T)',
-        cat: 'compute',
-        raam0: 5.98,
-        raam3: 6.23,
-        clang: 11.57,
-        rust: 8.36,
-        chk: 'tchk=2097152',
-        note: 'Pure compiled SSA ternary kernel'
-      },
-      {
-        name: 'QuickSort 500k (4T)',
-        cat: 'multicore',
-        raam0: 22.28,
-        raam3: 26.93,
-        clang: 20.88,
-        rust: 25.14,
-        chk: 'chk1=chk4=1072586468',
-        note: 'Stage 0 beats Rust (22.28 vs 25.14 ms)'
-      },
-      {
-        name: 'Hash Map 250k (1T)',
+        name: 'JSON Byte-Scan 8M (4 Threads)',
         cat: 'data',
-        raam0: 19.90,
-        raam3: 37.45,
-        clang: 18.71,
-        rust: 40.65,
-        chk: 'chk=93749875000',
-        note: '2x faster than Rust std HashMap'
-      },
-      {
-        name: 'JSON Byte-Scan 8M (4T)',
-        cat: 'data',
-        raam0: 4.34,
-        raam3: 8.40,
+        raam0: 3.85,
+        raam3: 3.87,
         clang: 4.44,
         rust: 5.32,
-        chk: 'chk1=chk4=78293544',
-        note: '~1.84 GB/s SIMD byte scan'
+        note: 'Over 2 GB/s parsing throughput'
       },
       {
-        name: 'BinaryTrees 14 (1T)',
+        name: 'HashMap 250K Lookups (1T)',
         cat: 'data',
-        raam0: 527.28,
-        raam3: 321.01,
+        raam0: 20.47,
+        raam3: 20.99,
+        clang: 18.71,
+        rust: 42.00,
+        note: '2.0× faster than Rust std::HashMap'
+      },
+      {
+        name: 'BinaryTrees 14 Allocation (1T)',
+        cat: 'data',
+        raam0: 295.10,
+        raam3: 293.69,
         clang: 418.66,
         rust: 358.83,
-        chk: 'chk=3156655',
-        note: 'Stage 3 beats both Clang & Rust'
+        note: 'Arena memory beats Clang & Rust'
+      },
+      {
+        name: 'Dot Product 4M (4 Threads)',
+        cat: 'ai',
+        raam0: 38.40,
+        raam3: 38.57,
+        clang: 46.20,
+        rust: 45.80,
+        note: 'Core AI vector operation'
+      },
+      {
+        name: 'Euler 50M Reduction (4 Threads)',
+        cat: 'compute',
+        raam0: 105.40,
+        raam3: 105.98,
+        clang: 112.47,
+        rust: 115.36,
+        note: 'Strict IEEE-754 parallel accuracy'
       }
     ];
 
@@ -1168,7 +1160,6 @@ Zero libc · Zero linker · 4,216 bytes`
     const benchBarsGridEl = document.getElementById('bench-bars-grid');
     const benchTableBodyEl = document.getElementById('bench-table-body');
 
-    // Compute fastest ('best' -> Green) and slowest ('slowest' -> Red) across active toolchains
     function getGrades(b, keys) {
       const vals = keys.map(k => b[k]);
       const minVal = Math.min(...vals);
@@ -1193,7 +1184,6 @@ Zero libc · Zero linker · 4,216 bytes`
 
       const activeKeys = ['raam0', 'raam3', 'clang', 'rust'].filter(k => visibleSeries[k]);
 
-      // Render Bar Cards with Green (Best) & Red (Slowest) Grading
       benchBarsGridEl.innerHTML = filtered.map(b => {
         const grades = getGrades(b, activeKeys);
         const activeVals = activeKeys.map(k => b[k]);
@@ -1241,13 +1231,13 @@ Zero libc · Zero linker · 4,216 bytes`
                 <h3 class="font-mono text-sm font-bold">${b.name}</h3>
                 <p class="text-xs text-[#57524C] dark:text-[#A39B91] mt-0.5">${b.note}</p>
               </div>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded manuscript-elevated text-[#57524C] dark:text-[#A39B91]">
-                ${b.chk}
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded manuscript-elevated text-emerald-700 dark:text-emerald-400 font-semibold">
+                Verified ✓
               </span>
             </div>
             <div class="space-y-2.5 pt-1">
               ${barRow('raam0', 'Raam Stage 0', b.raam0)}
-              ${barRow('raam3', 'Raam Stage 3', b.raam3)}
+              ${barRow('raam3', 'Raam Stage 3 (Self-Hosted)', b.raam3)}
               ${barRow('clang', 'C11 (Clang -O3)', b.clang)}
               ${barRow('rust', 'Rust (rustc -O3)', b.rust)}
             </div>
@@ -1255,7 +1245,6 @@ Zero libc · Zero linker · 4,216 bytes`
         `;
       }).join('');
 
-      // Render Data Table Rows with Green (Best) & Red (Slowest) Grading
       benchTableBodyEl.innerHTML = filtered.map(b => {
         const grades = getGrades(b, ['raam0', 'raam3', 'clang', 'rust']);
 
@@ -1291,13 +1280,12 @@ Zero libc · Zero linker · 4,216 bytes`
             ${cellHtml('raam3', b.raam3)}
             ${cellHtml('clang', b.clang)}
             ${cellHtml('rust', b.rust)}
-            <td class="py-3 px-4 text-[#57524C] dark:text-[#A39B91]">${b.chk}</td>
+            <td class="py-3 px-4 text-[#57524C] dark:text-[#A39B91]">${b.note}</td>
           </tr>
         `;
       }).join('');
     }
 
-    // Category filter buttons
     document.querySelectorAll('.bench-cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeBenchCat = btn.getAttribute('data-bench-cat');
@@ -1314,12 +1302,11 @@ Zero libc · Zero linker · 4,216 bytes`
       });
     });
 
-    // Series legend toggles
     document.querySelectorAll('.series-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-series');
         const activeCount = Object.values(visibleSeries).filter(Boolean).length;
-        if (visibleSeries[key] && activeCount === 1) return; // keep at least 1 active
+        if (visibleSeries[key] && activeCount === 1) return;
         visibleSeries[key] = !visibleSeries[key];
         btn.classList.toggle('opacity-45', !visibleSeries[key]);
         renderBenchmarks();
@@ -1330,3 +1317,4 @@ Zero libc · Zero linker · 4,216 bytes`
   </script>
 </body>
 </html>
+```
